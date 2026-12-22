@@ -4,6 +4,8 @@
 
 This document presents the technical wiring diagram for the DEKAD V36.8.5 build and cross-checks it against the firmware. It is a signal-connection diagram, **not** a complete power schematic. D6 controls the LCD backlight, which turns on for 10 seconds whenever any of the three buttons is pressed. D7 carries the DS3231 SQW/INT wake signal. Do not use the image alone as a complete wiring or power-distribution instruction.
 
+> **Historical image notice:** The older raster file `images/hardware/DEKAD_V36_8_5_WIRING.jpg` is retained in the repository as a historical illustration only. It does not show the current D6 backlight or D7 RTC wake connections and still depicts the LDR as physically connected. It also contains older board/build details. Do not use it as the V36.8.5 wiring reference; use the two SVG diagrams linked in this document and the README instead.
+
 ## Controller pinout defined by the firmware
 
 | ATmega328P pin | Connected function |
