@@ -102,7 +102,7 @@ The following physical or functional changes were made to reduce consumption:
 
 ## Connection infographic
 
-See the [DEKAD V36.8.5 illustrated wiring diagram](../images/hardware/DEKAD_V36_8_5_WIRING.jpg). It presents the component layout and firmware-defined signal connections; treat the battery/charger power path as illustrative, not as a verified circuit schematic.
+See the [DEKAD V36.8.5 illustrated wiring diagram](../images/hardware/DEKAD_V36_8_5_COMPONENT_CONNECTIONS.svg). It presents the component layout and firmware-defined signal connections; treat the battery/charger power path as illustrative, not as a verified circuit schematic.
 
 ## Build photographs
 
