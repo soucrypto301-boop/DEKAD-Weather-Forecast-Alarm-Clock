@@ -30,18 +30,18 @@ This document presents the technical wiring diagram for the DEKAD V36.8.5 build 
 - **Nokia 5110:** RESET D8, D/C D9, CE D10, DIN D11, CLK D13, and backlight control D6. The backlight turns on for 10 seconds after any button press.
 - **Buttons:** UP D2, DOWN D3, MENU D4.
 - **Buzzer:** passive buzzer signal D5.
-- **Battery measurement:** the README diagram shows a 1:2 divider made from two 100 kΩ resistors, with the midpoint connected to A1. This agrees with the documented assembled-device arrangement and firmware input. The diagram is illustrative and does not establish the complete battery/charger power routing.
+- **Battery measurement:** the component-connection diagram identifies the battery-voltage input at A1. The assembled device uses a 1:2 divider made from two 100 kΩ resistors, with the midpoint connected to A1. This agrees with the documented assembled-device arrangement and firmware input. The diagram is illustrative and does not establish the complete battery/charger power routing.
 - **LDR:** its wiring has been physically disconnected. Although the LDR/component may remain visible in photographs or older drawings, it is not electrically connected or functional. The current firmware does not define or read an LDR input; A0 is not used for LDR sensing.
 
 ## Comparison with the README diagram
 
 The technical diagram and firmware agree on the signal assignments D2–D11 (where assigned), D13, A1, A4 and A5. The diagram shows D6 as the LCD backlight control and D7 as the DS3231 SQW/INT wake input. The two 100 kΩ battery-divider values and A1 midpoint shown in the component overview also agree with the documented build.
 
-The diagram is **incomplete** relative to the firmware because it does not show:
-1. **D6 → Nokia 5110 backlight control.**
+The technical diagram includes the two signal connections that were previously absent from the component overview:
+1. **D6 → Nokia 5110 backlight control** (10-second activation after any button press).
 2. **D7 → DS3231 SQW/INT wake signal.**
 
-The diagram additionally shows the LDR on A0, but that is a physically retained, firmware-unused connection; it is not part of the current firmware pin map.
+The LDR is no longer connected. Do not interpret older photographs or drawings that show it near A0 as a current electrical connection.
 
 ## Electrical details not fully established by the diagram
 
