@@ -1,98 +1,96 @@
-# SmartClock ESP32-C3 – DEKAD Edition
+# DEKAD
 
-SmartClock baseado em ESP32-C3, desenvolvido para integração numa caixa DEKAD original.
+**A barometric weather-forecast clock built around a classic DEKAD alarm-clock case.**
 
-O projeto combina um display Nokia 5110, sincronização horária por Wi-Fi/NTP, sensores de luminosidade e bateria, buzzer e três botões físicos para navegação e controlo do alarme.
+DEKAD is a custom-built, low-power weather-forecast clock that combines a traditional barometric forecasting approach with modern embedded electronics. It reworks an original clock enclosure into a standalone instrument with a Nokia 5110 display, real-time clock and environmental pressure sensing.
 
----
+The current documented firmware release is **V36.8.5**.
 
-## Estado atual
+> **Hardware note:** The current V36.8.5 firmware targets an ATmega328P-based Arduino platform. This repository was previously named `SmartClock-ESP32-C3-DEKAD-Edition`; that name referred to an earlier development direction and does not describe the controller used by the current firmware.
 
-**Hardware Assembly / Base Firmware**
+## Project at a glance
 
-O hardware principal encontra-se em fase de montagem física.
+- Barometric weather forecasting using an adapted Zambretti method.
+- Three forecast categories: **SUNNY**, **CLOUDY** and **RAIN**.
+- Separate 3-hour and 6-hour pressure-trend histories.
+- Independent trend evaluation with hysteresis to reduce unnecessary changes between rising, steady and falling pressure.
+- Seasonal thresholds for the steady-pressure classification.
+- BME280 pressure and temperature sensing, with sea-level pressure compensation.
+- DS3231 real-time clock.
+- Nokia 5110 monochrome LCD with dedicated weather icons.
+- EEPROM-backed settings and low-power operation, including overnight sleep.
 
-### Confirmado
+DEKAD is designed as a self-contained instrument. Firmware V36.8.5 does **not** use Wi-Fi, an Internet connection or a weather API to produce its forecasts.
 
-- ESP32-C3 Super Mini
-- Nokia 5110 LCD
-- Display na orientação correta
-- Wi-Fi funcional
-- Sincronização NTP funcional
-- Fuso horário de Portugal continental
-- Serial Monitor via USB CDC
-- Arquitetura dos botões definida
-- Arquitetura do alarme definida
-- Arquitetura de alimentação definida
+## How the forecast works
 
----
+DEKAD evaluates changes in atmospheric pressure rather than retrieving a forecast from an online service. It calculates a Zambretti index from pressure and pressure tendency, then maps the result to one of three display categories.
 
-## Pinout
+The implementation has been adapted for this device. Among other changes, it maintains separate 3-hour and 6-hour histories, evaluates their trends independently, applies hysteresis to trend direction and uses season-dependent thresholds when pressure is classified as steady.
 
-| GPIO | Função |
-|---:|---|
-| GPIO 0 | 🔵 Botão azul — MENU / Snooze +3 min |
-| GPIO 1 | 🟡 Botão amarelo — UP / Snooze +5 min |
-| GPIO 2 | 🔊 Buzzer |
-| GPIO 3 | 🔴 Botão vermelho — OK / Stop Alarm |
-| GPIO 4 | 🌞 LDR |
-| GPIO 5 | 🔋 Medição da bateria |
-| GPIO 6 | Nokia 5110 CLK |
-| GPIO 7 | Nokia 5110 DIN |
-| GPIO 8 | Nokia 5110 LIGHT |
-| GPIO 10 | Nokia 5110 CE |
-| GPIO 20 | Nokia 5110 RST |
-| GPIO 21 | Nokia 5110 DC |
+The display categories describe broad expected conditions; they are not direct measurements of cloud cover or rainfall. For example, **CLOUDY** does not mean that rain cannot occur.
 
----
+The detailed formulas, decision rules and calibration rationale will be documented in:
 
-## Controlos
+- [Algorithm](docs/ALGORITHM.md)
+- [Calibration study](docs/CALIBRATION.md)
 
-### Funcionamento normal
+These documents will be added after their calculations and source material have been checked.
 
-**🔵 Azul**
-- MENU
-- Navegação / voltar
+## Hardware
 
-**🟡 Amarelo**
-- UP
-- Navegação / aumentar valores
+The current firmware is written for an **ATmega328P** microcontroller and uses the following principal modules:
 
-**🔴 Vermelho**
-- OK
-- Confirmar / selecionar
+- BME280 environmental sensor (pressure and temperature).
+- DS3231 real-time clock.
+- Nokia 5110 LCD.
+- Battery-powered supply and supporting control circuitry.
 
-### Durante o alarme
+The project has evolved through several hardware and firmware iterations. The hardware guide will record the confirmed components, wiring and power arrangement for the V36.8.5 build.
 
-**🔵 Azul**
-- Snooze +3 minutos
+See [Hardware documentation](docs/HARDWARE.md) (under preparation).
 
-**🟡 Amarelo**
-- Snooze +5 minutos
+## Firmware
 
-**🔴 Vermelho**
-- Desligar o alarme
+The official firmware file for this release is:
 
-Não será utilizado um interruptor dedicado para desligar o alarme.
+`firmware/DEKAD_V36_8_5_CALENDARIO_FIXO_DIA_21_2.ino`
 
----
+The source is intended to be published unchanged from the version installed and tested on the device. Any later changes will be identified in the changelog and released as a new version.
 
-## Interruptor físico DEKAD
+## Project history and inspiration
 
-O interruptor ON/OFF original da caixa será utilizado como:
+DEKAD grew from the idea of adapting a traditional alarm clock into a compact weather instrument. The Weather Forecast Arduino Clock by **LenkaDesign** was an early conceptual inspiration. DEKAD has since developed into its own hardware and firmware implementation, with a substantially adapted pressure-trend and Zambretti forecasting approach.
 
-**corte total da alimentação do SmartClock.**
+Further background and acknowledgements will be recorded in [Project history](docs/HISTORY.md) and [Credits](docs/CREDITS.md).
 
-Não será ligado a um GPIO.
+## Repository layout
 
 ```text
-Bateria
-   │
-   ▼
-Interruptor ON/OFF
-   │
-   ▼
-Regulador 3.3 V
-   │
-   ▼
-SmartClock
+DEKAD/
+├── firmware/          # Released firmware
+├── docs/              # Hardware, algorithm and project documentation
+├── images/
+│   ├── construction/  # Build and assembly photographs
+│   ├── hardware/      # Components and hardware details
+│   └── display/       # Display and interface photographs
+└── data/
+    └── era5/          # Supporting climate data, where redistribution is appropriate
+```
+
+## Current release status
+
+**Firmware:** V36.8.5  
+**Development status:** Working prototype; documentation and release packaging in progress.
+
+The repository is being prepared for a complete technical release. Until the documentation and licensing review are complete, the repository remains private.
+
+## Contributions and licensing
+
+The project documentation, third-party components and software dependencies are being reviewed before a repository licence is selected. Until a licence file is added, no permission to reuse, modify or redistribute this project should be assumed.
+
+Third-party libraries and original project inspiration will be acknowledged in the relevant documentation.
+
+---
+
+*DEKAD — a traditional clock, re-engineered as a standalone barometric weather instrument.*
