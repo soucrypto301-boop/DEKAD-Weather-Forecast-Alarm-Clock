@@ -87,7 +87,7 @@ The repository includes photographs of the battery marked **103040** and the cha
 
 The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. Treat this as the manufacturer's marking rather than an independently measured capacity.
 
-The power arrangement includes a voltage regulator, which should be represented in the documentation as part of the supply chain. Since the enclosure is closed and no internal photographs of the power wiring are available, the exact regulator model, charging topology, protection arrangement and detailed wiring cannot be visually verified. We will therefore identify the regulator generically and use an explicitly illustrative diagram rather than presenting unverified wiring as a measured schematic.
+The power arrangement includes a voltage regulator. A photograph of the regulator used in the DEKAD build is available at [DEKAD_VOLTAGE_REGULATOR.jpg](../images/hardware/DEKAD_VOLTAGE_REGULATOR.jpg). The photograph documents the physical component; the complete charging topology, protection arrangement and detailed internal wiring are not established by that photograph alone. The connection infographic therefore remains illustrative for the power path rather than a verified circuit schematic.
 
 ## Battery-saving hardware changes
 
@@ -100,7 +100,7 @@ The following physical or functional changes were made to reduce consumption:
 
 ## Connection infographic
 
-See the [DEKAD V36.8.5 component connection infographic](../images/hardware/DEKAD_V36_8_5_COMPONENT_CONNECTIONS.svg). It shows firmware-defined signal connections and marks the battery/charger power path as unverified where the final wiring has not yet been confirmed.
+See the [DEKAD V36.8.5 illustrated wiring diagram](../images/hardware/DEKAD_V36_8_5_WIRING.jpg). It presents the component layout and firmware-defined signal connections; treat the battery/charger power path as illustrative, not as a verified circuit schematic.
 
 ## Build photographs
 
@@ -109,6 +109,8 @@ See the photographs in:
 - [Construction](../images/construction/)
 - [Hardware details](../images/hardware/)
 - [Display and enclosure](../images/display/)
+
+The project is housed in a reused IKEA clock enclosure; the project name DEKAD refers to this original IKEA case.
 
 ## Verification notes
 

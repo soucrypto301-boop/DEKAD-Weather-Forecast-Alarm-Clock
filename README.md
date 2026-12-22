@@ -1,8 +1,8 @@
 # DEKAD
 
-**A barometric weather-forecast clock built around a classic DEKAD alarm-clock case.**
+**A standalone barometric weather-forecast clock and alarm clock, built into a repurposed IKEA clock enclosure.**
 
-DEKAD is a custom-built, low-power weather-forecast clock that combines a traditional barometric forecasting approach with modern embedded electronics. It reworks an original clock enclosure into a standalone instrument with a Nokia 5110 display, real-time clock and environmental pressure sensing.
+DEKAD is a custom-built, low-power weather-forecast clock and functional alarm clock. Its name comes from the IKEA clock enclosure reused for the project: the original case gives the instrument its identity, while the electronics and firmware have been redesigned around an ATmega328P, a Nokia 5110 display, a DS3231 real-time clock and barometric pressure sensing. The alarm uses the real-time clock for wake-up timing and a passive buzzer for audible alerts.
 
 The current documented firmware release is **V36.8.5**.
 
@@ -16,7 +16,8 @@ The current documented firmware release is **V36.8.5**.
 - Independent trend evaluation with hysteresis to reduce unnecessary changes between rising, steady and falling pressure.
 - Seasonal thresholds for the steady-pressure classification.
 - BME280 pressure and temperature sensing, with sea-level pressure compensation.
-- DS3231 real-time clock.
+- DS3231 real-time clock with alarm/wake functionality.
+- Configurable wake-up alarm with audible alert from the passive buzzer.
 - Nokia 5110 monochrome LCD with dedicated weather icons.
 - EEPROM-backed settings and low-power operation, including overnight sleep.
 
@@ -59,9 +60,21 @@ The current firmware is written for an **ATmega328P** microcontroller and uses a
 
 The diagram below summarises the firmware-defined signal connections. The battery/charger area is illustrative only: it is not a verified power schematic. The LDR remains physically connected but is no longer used by the firmware, and the indicator LEDs on the controller and RTC boards were removed to reduce battery consumption.
 
-![DEKAD V36.8.5 component connections — signal map and illustrative power section](images/hardware/DEKAD_V36_8_5_COMPONENT_CONNECTIONS.svg)
+![DEKAD SmartClock Edition V36.8.5 — diagrama ilustrado de ligações](images/hardware/DEKAD_V36_8_5_WIRING.jpg)
 
 See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits.
+
+## Display gallery
+
+The display gallery is intended to document four views of the Nokia 5110: the main clock screen showing the time, plus the three forecast presentations (**SUNNY**, **RAIN** and **CLOUDY**).
+
+Currently available in the repository:
+
+- [Main screen / status](images/display/DEKAD_MAIN_SCREEN_STATUS.jpg)
+- [Sunny forecast](images/display/DEKAD_SUN_FORECAST.jpg)
+- [Sunny main-screen presentation](images/display/DEKAD_SUN_MAIN_SCREEN.jpg)
+
+The rain and cloudy display photographs still need to be added to complete the agreed four-image gallery.
 
 ## Firmware
 
