@@ -46,12 +46,10 @@ The implementation has been adapted for this device. Among other changes, it mai
 
 The display categories describe broad expected conditions; they are not direct measurements of cloud cover or rainfall. For example, **CLOUDY** does not mean that rain cannot occur.
 
-The detailed formulas, decision rules and calibration rationale will be documented in:
+The detailed formulas, decision rules and calibration rationale are documented in:
 
 - [Algorithm](docs/ALGORITHM.md)
 - [Calibration study](docs/CALIBRATION.md)
-
-These documents will be added after their calculations and source material have been checked.
 
 ## Hardware
 
@@ -62,15 +60,17 @@ The current firmware is written for an **ATmega328P** microcontroller and uses t
 - Nokia 5110 LCD.
 - Battery-powered supply and supporting control circuitry.
 
-The project has evolved through several hardware and firmware iterations. The hardware guide will record the confirmed components, wiring and power arrangement for the V36.8.5 build.
+The project has evolved through several hardware and firmware iterations. The hardware guide records the firmware-defined pin assignments and identifies the electrical details that still require confirmation from the assembled device.
 
-See [Hardware documentation](docs/HARDWARE.md) (under preparation).
+See [Hardware documentation](docs/HARDWARE.md).
 
 ## Firmware
 
-The official firmware file for this release is:
+The intended release source file is:
 
 `firmware/DEKAD_V36_8_5_CALENDARIO_FIXO_DIA_21_2.ino`
+
+**Release packaging is not yet complete:** the V36.8.5 source has not yet been committed to this repository. The file path above is the planned location, not a claim that the file is already available in GitHub.
 
 The source is intended to be published unchanged from the version installed and tested on the device. Any later changes will be identified in the changelog and released as a new version.
 
@@ -78,14 +78,12 @@ The source is intended to be published unchanged from the version installed and 
 
 DEKAD grew from the idea of adapting a traditional alarm clock into a compact weather instrument. The [Weather Forecast Arduino Clock by LenkaDesign](https://github.com/LenkaDesign/Weather-Forecast-Arduino-Clock) was an early conceptual inspiration. DEKAD has since developed into its own hardware and firmware implementation, with a substantially adapted pressure-trend and Zambretti forecasting approach. We are grateful to LenkaDesign for sharing the original project. See [Credits and acknowledgements](docs/CREDITS.md) for details.
 
-Further background and acknowledgements are recorded in [Project history](docs/HISTORY.md) and [Credits](docs/CREDITS.md).
-
 ## Repository layout
 
 ```text
 DEKAD/
-├── firmware/          # Released firmware
-├── docs/              # Hardware, algorithm and project documentation
+├── firmware/          # Intended location for the released firmware
+├── docs/              # Hardware, algorithm, calibration and credits
 ├── images/
 │   ├── construction/  # Build and assembly photographs
 │   ├── hardware/      # Components and hardware details
@@ -96,16 +94,16 @@ DEKAD/
 
 ## Current release status
 
-**Firmware:** V36.8.5  
-**Development status:** Working prototype; documentation and release packaging in progress.
+**Firmware:** V36.8.5 (reference build)  
+**Development status:** Working prototype; release packaging and documentation review in progress.
 
-The repository is being prepared for a complete technical release. Until the documentation and licensing review are complete, the repository remains private.
+The repository is being prepared for a complete technical release. It remains private while the firmware, photographs, documentation and licensing review are completed.
 
 ## Contributions and licensing
 
 The project documentation, third-party components and software dependencies are being reviewed before a repository licence is selected. Until a licence file is added, no permission to reuse, modify or redistribute this project should be assumed.
 
-Third-party libraries and original project inspiration will be acknowledged in the relevant documentation.
+Third-party libraries and original project inspiration are acknowledged in the relevant documentation.
 
 ---
 
