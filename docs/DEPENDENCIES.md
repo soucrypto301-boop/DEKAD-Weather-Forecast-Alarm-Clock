@@ -6,24 +6,27 @@ This inventory is based on the committed **DEKAD V36.8.5** firmware source:
 
 `firmware/DEKAD_V36_8_5_CALENDARIO_FIXO_DIA_21.ino`
 
-The source was inspected for its direct includes. The build log supplied for this audit confirms the versions and target configuration listed below. The firmware does not include or call the Adafruit BME280 library: BME280 register access and Bosch compensation are implemented directly in the DEKAD sketch.
+The source was inspected for its direct includes. The supplied verbose build log confirms the target configuration, compiler package and Arduino library versions listed below. The Arduino IDE and CLI versions were confirmed separately from the IDE information dialog. The avr-libc version was identified from the `avr/include/avr/version.h` header in the supplied AVR package archive. The firmware does not include or call the Adafruit BME280 library: BME280 register access and Bosch compensation are implemented directly in the DEKAD sketch.
 
-## Reference build environment
+## Reference development and build environment
 
 The supplied verbose Arduino IDE build log identifies this successful compilation:
 
-| Setting | Confirmed value |
-|---|---|
-| Board package | Arduino AVR Boards 1.8.8 |
-| Board selection | Arduino Pro or Pro Mini |
-| MCU | ATmega328P |
-| Clock | 16 MHz |
-| Build target | `atmega328p`, `ARDUINO_AVR_PRO` |
-| AVR compiler package | avr-gcc 7.3.0-atmel3.6.1-arduino7 |
-| Flash result | 28,390 bytes (92% of 30,720 bytes) |
-| SRAM result | 1,284 bytes (62% of 2,048 bytes); 764 bytes remaining |
+| Setting | Confirmed value | Evidence |
+|---|---|---|
+| Arduino IDE | 2.3.10 | Arduino IDE information dialog |
+| Arduino CLI | 1.5.1 | Arduino IDE information dialog |
+| Board package | Arduino AVR Boards 1.8.8 | Verbose build log |
+| Board selection | Arduino Pro or Pro Mini | Verbose build log |
+| MCU | ATmega328P | Verbose build log |
+| Clock | 16 MHz | Verbose build log |
+| Build target | `atmega328p`, `ARDUINO_AVR_PRO` | Verbose build log |
+| AVR compiler package | avr-gcc 7.3.0-atmel3.6.1-arduino7 | Verbose build log |
+| avr-libc | 2.0.0 | `avr/include/avr/version.h` in supplied AVR package archive |
+| Flash result | 28,390 bytes (92% of 30,720 bytes) | Verbose build log |
+| SRAM result | 1,284 bytes (62% of 2,048 bytes); 764 bytes remaining | Verbose build log |
 
-This records the environment shown in the supplied build log. It does not prove that the same versions were used for an earlier historical upload to the device. The log does not identify the avr-libc version.
+The IDE/CLI information dialog and AVR package archive supplement the build log; they are separate evidence for the development environment. This records the supplied environment and successful compilation. It does not prove that the same versions were used for an earlier historical upload to the device.
 
 ## Direct and transitive dependencies
 
@@ -35,7 +38,7 @@ This records the environment shown in the supplied build log. It does not prove 
 | Adafruit RTClib | DS3231 real-time clock interface | 2.1.4 — confirmed by build log | MIT | Directly included as `RTClib.h`. |
 | Arduino AVR core / Arduino AVR Boards | Arduino API and ATmega328P platform support, including `Arduino.h`, `Wire.h`, `EEPROM.h` and AVR sleep support | Arduino AVR Boards 1.8.8 — confirmed by build log | Core distribution includes components with different licence notices; check the exact release and bundled notices | The selected board is Arduino Pro or Pro Mini, ATmega328P, 16 MHz. |
 | AVR GCC toolchain | C/C++ compiler and AVR build tools | 7.3.0-atmel3.6.1-arduino7 — confirmed by build log | Toolchain distribution includes upstream licence notices | Compiler package version is recorded; individual bundled component versions may differ. |
-| avr-libc | AVR C library and runtime headers | Exact version not identified in supplied log | Multiple licence and notice terms apply; consult the installed release | Still requires verification from the installed toolchain package. |
+| avr-libc | AVR C library and runtime headers | 2.0.0 — identified from supplied package header | Multiple licence and notice terms apply; consult the installed release | Version identified from `avr/include/avr/version.h` in the supplied AVR package archive. |
 
 Upstream project and licence references:
 
@@ -54,7 +57,7 @@ The sketch also includes `Arduino.h`, `Wire.h`, `EEPROM.h`, `avr/pgmspace.h` and
 
 - The BSD and MIT licences are permissive, but their copyright and licence notices must be retained when redistributing the relevant library source; binary redistribution also requires the applicable notices in accompanying documentation/materials.
 - No third-party library source files are currently vendored in this repository. The firmware includes the libraries by header and expects users to install the dependencies in their Arduino environment.
-- The supplied build log now pins the versions of the Adafruit libraries, Arduino AVR Boards package and AVR GCC compiler package for this reference build. The exact avr-libc version remains unverified.
+- The supplied evidence records the Arduino IDE 2.3.10, Arduino CLI 1.5.1, Arduino AVR Boards 1.8.8, AVR GCC compiler package, avr-libc 2.0.0 and Adafruit library versions for this reference development/build environment.
 - The Arduino platform licence position must be checked against the exact selected core release and the actual form of distribution. Arduino's own guidance explains that the core and linked libraries are part of the software licensing review: [Licensing for products based on Arduino](https://support.arduino.cc/hc/en-us/articles/4415094490770-Licensing-for-products-based-on-Arduino).
 - This inventory is a technical compliance aid, not legal advice. It does not choose a licence for DEKAD itself.
 
@@ -63,6 +66,5 @@ The sketch also includes `Arduino.h`, `Wire.h`, `EEPROM.h`, `avr/pgmspace.h` and
 Before publishing a reproducible firmware release:
 
 1. Preserve the verbose build log or a machine-readable build manifest alongside the release.
-2. Identify the exact avr-libc version bundled with or used by the AVR toolchain.
-3. Preserve the relevant upstream licence and copyright notices in a third-party notices file if distributing source or binaries.
-4. Recheck this inventory whenever a library, platform package or toolchain version changes.
+2. Preserve the relevant upstream licence and copyright notices in a third-party notices file if distributing source or binaries.
+3. Recheck this inventory whenever a library, platform package or toolchain version changes.
