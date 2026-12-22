@@ -87,7 +87,7 @@ The repository includes photographs of the battery marked **103040** and the cha
 
 The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. Treat this as the manufacturer's marking rather than an independently measured capacity.
 
-The exact regulator part number, charging circuit topology, protection arrangement and complete power-path wiring must be confirmed from the final hardware before definitive electrical specifications are stated. The photographs above document the battery and charging board, but do not yet constitute a verified wiring diagram of the complete power supply.
+The power arrangement includes a voltage regulator, which should be represented in the documentation as part of the supply chain. Since the enclosure is closed and no internal photographs of the power wiring are available, the exact regulator model, charging topology, protection arrangement and detailed wiring cannot be visually verified. We will therefore identify the regulator generically and use an explicitly illustrative diagram rather than presenting unverified wiring as a measured schematic.
 
 ## Battery-saving hardware changes
 
@@ -112,12 +112,11 @@ See the photographs in:
 
 ## Verification notes
 
-Before treating this guide as a complete wiring reference, confirm:
+Documentation limits:
 
-1. The exact controller board variant and operating voltage.
-2. The battery, charger and regulator topology, including component ratings and protection.
-3. The exact BME280 breakout-board variant and its detected I²C address.
-4. The final physical wiring against the pin table above.
-5. The buzzer's exact part number and its drive circuit, if a full component-level specification is required.
+- The battery, charging board and voltage regulator are documented using the available component photographs and project information.
+- The internal power wiring is not photographed because the enclosure is already closed. Any power illustration must be labelled as illustrative, not as a verified circuit schematic.
+- The exact regulator model and detailed power-path topology are left unspecified unless independently confirmed.
+- The firmware-defined signal pin assignments remain documented separately from the illustrative power arrangement.
 
 This guide records the current firmware-defined interface and the observed build. It does not replace a verified circuit schematic.
