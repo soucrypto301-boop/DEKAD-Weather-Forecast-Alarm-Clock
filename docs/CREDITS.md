@@ -2,19 +2,29 @@
 
 ## Inspiration
 
-DEKAD began with inspiration from **Weather Forecast Arduino Clock**, a project by **LenkaDesign**.
+DEKAD was inspired by **Weather Forecast Arduino Clock**, a project by **LenkaDesign**.
 
 Original project:
 https://github.com/LenkaDesign/Weather-Forecast-Arduino-Clock
 
-We are grateful to LenkaDesign for sharing the original project and for the ideas that helped spark the development of DEKAD.
+We acknowledge LenkaDesign for publishing the project and sharing the ideas that helped inspire DEKAD.
 
-DEKAD subsequently evolved into an independent implementation, with its own hardware adaptations, firmware architecture and extended barometric forecasting logic. The current DEKAD V36.8.5 source and its weather icons were developed for this project; the original project is acknowledged here as a source of inspiration, not as the source of the current DEKAD firmware.
+DEKAD evolved as an independent implementation, with its own hardware adaptations, firmware architecture, barometric forecasting logic, power management and user interface. The LenkaDesign project is acknowledged as inspiration; it is not identified as the source of the current DEKAD firmware.
 
-Please visit the original repository to read the author's own documentation and licensing terms.
+## Weather icons
+
+The LenkaDesign source repository contains three weather bitmap arrays named `IconClear`, `IconCloudy` and `IconRainy` in `Weather-Forecast-Arduino-Clock/icons.c`. They contain 72 bytes each and are drawn at 24 × 24 pixels in the original project.
+
+The DEKAD V36.8.5 firmware contains three arrays with the same descriptive names. Each DEKAD bitmap contains 32 bytes and is drawn at 16 × 16 pixels. A direct comparison of the source arrays confirms that none of the three DEKAD byte arrays is identical to its LenkaDesign counterpart.
+
+This comparison rules out exact bitmap-array reuse. It does not, by itself, establish the full design history or exclude a visual influence from the original icons. The icons currently in DEKAD are therefore documented as DEKAD bitmap implementations, without claiming that their visual concepts have no influence from the inspiration project.
 
 ## Third-party software and hardware
 
-A complete inventory of software libraries, hardware modules and their respective licences will be added after the release dependencies have been checked.
+The firmware comparison performed so far found a substantially different implementation and did not identify copied code blocks from the inspected LenkaDesign source files. This is a source review, not a formal proof of independent authorship or a complete audit of every historical revision and dependency.
 
-This acknowledgement does not replace or alter the licences of third-party works.
+A complete inventory of software libraries, hardware modules and their respective licences remains to be checked before a public release.
+
+The original LenkaDesign repository is distributed under GPL-3.0. This acknowledgement does not incorporate its code or assets into DEKAD, and does not replace or alter the licences of third-party works. Any future reuse of original code or assets must be reviewed against their applicable licence terms.
+
+The DEKAD repository has not yet selected its own licence. Until a licence is added, no permission to reuse, modify or redistribute DEKAD should be assumed.
