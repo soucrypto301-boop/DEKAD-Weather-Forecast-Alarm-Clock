@@ -156,9 +156,9 @@ The repository is being prepared for a complete technical release. It remains pr
 
 ## Contributions and licensing
 
-The project documentation, third-party components and software dependencies are being reviewed before a repository licence is selected. Until a licence file is added, no permission to reuse, modify or redistribute this project should be assumed.
+The original DEKAD project software and documentation in this repository are licensed under the **MIT License**. See the [LICENSE](LICENSE) file for the full licence text.
 
-Third-party libraries and original project inspiration are acknowledged in the relevant documentation. See [software dependencies and licence inventory](docs/DEPENDENCIES.md) for the V36.8.5 dependency review.
+This licence applies to the original DEKAD material; it does not replace or relicense third-party libraries, tools or other works. Their respective copyright and licence terms continue to apply. Third-party dependencies and project inspiration are acknowledged in the relevant documentation. See [Credits and acknowledgements](docs/CREDITS.md) and the [software dependencies and licence inventory](docs/DEPENDENCIES.md).
 
 ---
 
