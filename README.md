@@ -54,7 +54,7 @@ The detailed formulas, decision rules and calibration rationale are documented i
 
 ## Hardware
 
-The current firmware is written for an **ATmega328P** microcontroller and uses a BME280 pressure and temperature sensor, a DS3231 real-time clock, a Nokia 5110 monochrome LCD, three control buttons and a passive piezo buzzer. The battery-powered supply includes a voltage regulator; its exact model and the internal power wiring are not specified because the enclosure is closed and those connections cannot be verified from photographs.
+The current firmware is written for an **ATmega328P** microcontroller and uses a BME280 pressure and temperature sensor, a DS3231 real-time clock, a Nokia 5110 monochrome LCD, three control buttons and a passive piezo buzzer. The clock is powered by a rechargeable 3.7 V / 1200 mAh battery (103040 marking), with an HW-167 charging board and a voltage regulator. Battery voltage is measured at A1 through a divider made from **two 100 kΩ resistors**. The divider arrangement and battery-voltage measurement have been checked on the assembled device; the firmware applies the validated calibration and samples the battery every 15 minutes while active. The exact regulator model and complete internal power routing are documented cautiously in the hardware notes because the enclosure is closed.
 
 ### Component connections
 
@@ -97,7 +97,7 @@ The four photographs below document the normal main screen and the three forecas
 
 DEKAD is also a functional alarm clock. When the alarm is enabled, a small alarm-clock icon appears in the upper-right corner of the main LCD screen, beside the time. The DS3231 provides the alarm timing and wake-up signal, while the passive buzzer provides the audible alert.
 
-The photograph below shows the actual LCD appearance with the alarm enabled.
+When the alarm is enabled, the firmware also shifts the time display to the left (X=5 instead of X=12 when disabled) to reserve room for the alarm icon at the upper-right. The time and icon are laid out together to keep the top line visually balanced and centred. The photograph below shows the actual LCD appearance with the alarm enabled.
 
 <p align="center">
   <img src="images/display/DEKAD_ALARM_ENABLED.jpg" width="260" alt="DEKAD Nokia 5110 display with the alarm enabled">
@@ -125,11 +125,9 @@ The electronic board visible above the display and the other exposed components 
 
 The intended release source file is:
 
-`firmware/DEKAD_V36_8_5_CALENDARIO_FIXO_DIA_21_2.ino`
+`firmware/DEKAD_V36_8_5_CALENDARIO_FIXO_DIA_21.ino`
 
-**Release packaging is not yet complete:** the V36.8.5 source has not yet been committed to this repository. The file path above is the planned location, not a claim that the file is already available in GitHub.
-
-The source is intended to be published unchanged from the version installed and tested on the device. Any later changes will be identified in the changelog and released as a new version.
+This is the V36.8.5 reference source corresponding to the version installed and tested on the device. The release history and technical changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Project history and inspiration
 
@@ -139,7 +137,7 @@ DEKAD grew from the idea of adapting a traditional alarm clock into a compact we
 
 ```text
 DEKAD/
-├── firmware/          # Intended location for the released firmware
+├── firmware/          # V36.8.5 reference firmware
 ├── docs/              # Hardware, wiring, algorithm, calibration and credits
 ├── images/
 │   ├── construction/  # Build and assembly photographs
@@ -152,7 +150,7 @@ DEKAD/
 ## Current release status
 
 **Firmware:** V36.8.5 (reference build)  
-**Development status:** Working prototype; release packaging and documentation review in progress.
+**Development status:** Working prototype; repository documentation and release review in progress.
 
 The repository is being prepared for a complete technical release. It remains private while the firmware, photographs, documentation and licensing review are completed.
 
