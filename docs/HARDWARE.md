@@ -17,7 +17,9 @@ The firmware identifies the following principal hardware:
 - Battery-voltage measurement input.
 - Rechargeable battery and charging module.
 
-An LDR is visible in the supplied build photographs, but the V36.8.5 source does not define an LDR input or show it participating in the firmware. Its electrical connection and current role therefore remain unverified.
+An LDR remains physically connected in the build, but its use was discontinued in the firmware to reduce battery consumption. It is not currently used for sensing or backlight control.
+
+The indicator LEDs on both the Arduino-compatible controller board and the DS3231 RTC module were also removed as a battery-saving measure, avoiding their continuous indicator-light consumption.
 
 The DS3231 and BME280 communicate over the I²C bus. The LCD uses a separate, software-configured serial interface.
 
@@ -77,9 +79,24 @@ The weather sensor is normally sampled every **20 minutes**. The firmware keeps 
 
 The repository includes photographs of the battery marked **103040** and the charging board marked **HW-167**. These names describe the visible markings/model identification in the photographs; they do not, by themselves, verify the complete electrical design, protection features, charging current, or safe operating limits.
 
+<figure>
+  <img src="../images/hardware/DEKAD_BATTERY_103040.jpg" alt="DEKAD battery marked 103040" width="48%">
+  <img src="../images/hardware/DEKAD_BATTERY_CHARGER_BOARD.jpg" alt="DEKAD charging board marked HW-167" width="48%">
+  <figcaption>Photographs of the installed battery and charging board.</figcaption>
+</figure>
+
 The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. Treat this as the manufacturer's marking rather than an independently measured capacity.
 
-The exact regulator part number, charging circuit topology, protection arrangement and complete power-path wiring must be confirmed from the final hardware before definitive electrical specifications are stated.
+The exact regulator part number, charging circuit topology, protection arrangement and complete power-path wiring must be confirmed from the final hardware before definitive electrical specifications are stated. The photographs above document the battery and charging board, but do not yet constitute a verified wiring diagram of the complete power supply.
+
+## Battery-saving hardware changes
+
+The following physical or functional changes were made to reduce consumption:
+
+- LDR remains connected, but its use was discontinued in firmware.
+- The indicator LED was removed from the Arduino-compatible controller board.
+- The indicator LED was removed from the DS3231 RTC module.
+- The BME280 is returned to sleep between measurements, and the controller uses power-down sleep overnight.
 
 ## Connection infographic
 
@@ -98,10 +115,9 @@ See the photographs in:
 Before treating this guide as a complete wiring reference, confirm:
 
 1. The exact controller board variant and operating voltage.
-2. The LDR wiring and whether it has any function in the current build.
-3. The battery, charger and regulator topology, including component ratings and protection.
-4. The exact BME280 breakout-board variant and its detected I²C address.
-5. The final physical wiring against the pin table above.
-6. The buzzer's exact part number and its drive circuit, if a full component-level specification is required.
+2. The battery, charger and regulator topology, including component ratings and protection.
+3. The exact BME280 breakout-board variant and its detected I²C address.
+4. The final physical wiring against the pin table above.
+5. The buzzer's exact part number and its drive circuit, if a full component-level specification is required.
 
 This guide records the current firmware-defined interface and the observed build. It does not replace a verified circuit schematic.
