@@ -66,15 +66,14 @@ See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WI
 
 ## Display gallery
 
-The display gallery is intended to document four views of the Nokia 5110: the main clock screen showing the time, plus the three forecast presentations (**SUNNY**, **RAIN** and **CLOUDY**).
-
-Currently available in the repository:
+The gallery documents the Nokia 5110 display in its main clock view, the three forecast categories (**SUNNY**, **RAIN** and **CLOUDY**) and the alarm-enabled state. The alarm icon appears in the upper-right area of the main screen when the alarm is enabled.
 
 - [Main screen / status](images/display/DEKAD_MAIN_SCREEN_STATUS.jpg)
 - [Sunny forecast](images/display/DEKAD_SUN_FORECAST.jpg)
 - [Sunny main-screen presentation](images/display/DEKAD_SUN_MAIN_SCREEN.jpg)
-
-The rain and cloudy display photographs still need to be added to complete the agreed four-image gallery.
+- [Rain forecast](images/display/DEKAD_RAIN_FORECAST.jpg)
+- [Cloudy forecast](images/display/DEKAD_CLOUDY_FORECAST.jpg)
+- [Alarm enabled](images/display/DEKAD_ALARM_ENABLED.jpg)
 
 ## Firmware
 
