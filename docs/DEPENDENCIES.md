@@ -13,7 +13,7 @@ The source was inspected for its direct includes and the Arduino library metadat
 | Component | Role in DEKAD | Version evidence | Licence identified | Notes |
 |---|---|---|---|---|
 | Adafruit PCD8544 Nokia 5110 LCD library | Nokia 5110 display driver | 2.0.3 in upstream `library.properties`; this matches the version previously used for the DEKAD build | BSD 3-Clause | Directly included as `Adafruit_PCD8544.h`. |
-| Adafruit GFX Library | Graphics primitives used by the display driver | Exact installed version not recorded in the repository | BSD 3-Clause | Declared dependency of the PCD8544 library. |
+| Adafruit GFX Library | Graphics primitives used by the display driver | Exact installed version not recorded in the repository | BSD 2-Clause | Declared dependency of the PCD8544 library. |
 | Adafruit BusIO | Hardware bus abstraction | Upstream metadata inspected; exact installed version not recorded | MIT | Declared dependency by PCD8544 and RTClib. |
 | Adafruit RTClib | DS3231 real-time clock interface | 2.1.4, as recorded for the DEKAD development environment and confirmed by upstream metadata | MIT | Directly included as `RTClib.h`. |
 | Arduino AVR core | Arduino API and ATmega328P platform support, including `Arduino.h`, `Wire.h`, `EEPROM.h` and AVR sleep support | Exact installed core/platform version not recorded in this repository | Arduino core contains components under LGPL/GPL and other notices; check the exact core release and its bundled notices | The selected board package and version must be captured from the actual build environment before a reproducible release. |
