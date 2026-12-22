@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+<defs>
+ <style>
+ text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
+ .title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#526078}
+ .section{font-size:22px;font-weight:700}.name{font-size:20px;font-weight:700}
+ .body{font-size:17px}.small{font-size:14px;fill:#526078}
+ .card{fill:#fff;stroke:#9aa8bb;stroke-width:2;rx:18}
+ .mcu{fill:#eaf1ff;stroke:#3568a8;stroke-width:3;rx:22}
+ .sensor{fill:#eaf7ef;stroke:#36865b;stroke-width:2.5;rx:18}
+ .io{fill:#f1edff;stroke:#7656a8;stroke-width:2.5;rx:18}
+ .power{fill:#fff5e5;stroke:#c58a27;stroke-width:2.5;rx:18}
+ .line{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+ .sig{stroke:#3568a8}.i2c{stroke:#36865b}.alert{stroke:#7656a8}.sense{stroke:#c58a27}
+ </style>
+ <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#3568a8"/></marker>
+ <marker id="arrG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6" fill="#36865b"/></marker>
+</defs>
+<rect width="1600" height="1120" fill="#f7f9fc"/>
+<text x="64" y="70" class="title">DEKAD V36.8.5 — Component connections</text>
+<text x="64" y="105" class="sub">ATmega328P controller · signal and data connections based on the firmware and documented hardware</text>
+
+<!-- Controller -->
+<rect x="570" y="265" width="460" height="560" class="mcu"/>
+<text x="800" y="310" text-anchor="middle" class="section">ATmega328P controller</text>
+<text x="800" y="340" text-anchor="middle" class="small">Arduino-compatible board</text>
+<line x1="600" y1="360" x2="1000" y2="360" stroke="#b7c8df" stroke-width="2"/>
+<text x="615" y="402" class="body">D2  · UP button</text>
+<text x="615" y="440" class="body">D3  · DOWN button</text>
+<text x="615" y="478" class="body">D4  · MENU button</text>
+<text x="615" y="516" class="body">D5  · Passive buzzer</text>
+<text x="615" y="554" class="body">D6  · LCD backlight</text>
+<text x="615" y="592" class="body">D7  · RTC SQW/INT</text>
+<text x="615" y="630" class="body">D8–D11, D13 · LCD</text>
+<line x1="800" y1="660" x2="800" y2="790" stroke="#b7c8df" stroke-width="2"/>
+<text x="835" y="695" class="body">A1 · Battery sense</text>
+<text x="835" y="735" class="body">A4 · I²C SDA</text>
+<text x="835" y="775" class="body">A5 · I²C SCL</text>
+
+<!-- Buttons -->
+<rect x="65" y="245" width="340" height="165" class="card"/>
+<text x="235" y="285" text-anchor="middle" class="name">3 control buttons</text>
+<text x="100" y="330" class="body">UP → D2</text><text x="100" y="365" class="body">DOWN → D3</text><text x="100" y="400" class="body">MENU → D4</text>
+<path d="M405 325 H490 V402 H570" class="line sig" marker-end="url(#arrB)"/>
+
+<!-- buzzer -->
+<rect x="65" y="485" width="340" height="125" class="io"/>
+<text x="235" y="528" text-anchor="middle" class="name">Passive piezo buzzer</text>
+<text x="100" y="570" class="body">Drive signal → D5</text>
+<path d="M405 545 H500 V516 H570" class="line alert"/>
+
+<!-- LCD -->
+<rect x="65" y="690" width="340" height="180" class="card"/>
+<text x="235" y="733" text-anchor="middle" class="name">Nokia 5110 LCD</text>
+<text x="100" y="775" class="body">RESET D8 · D/C D9 · CE D10</text>
+<text x="100" y="810" class="body">DIN D11 · CLK D13</text>
+<text x="100" y="845" class="body">Backlight D6</text>
+<path d="M405 780 H500 V630 H570" class="line sig"/>
+
+<!-- RTC -->
+<rect x="1190" y="215" width="345" height="165" class="sensor"/>
+<text x="1362" y="255" text-anchor="middle" class="name">DS3231 RTC</text>
+<text x="1225" y="300" class="body">SDA → A4 · SCL → A5</text>
+<text x="1225" y="340" class="body">SQW/INT → D7</text>
+<path d="M1030 592 H1110 V300 H1190" class="line i2c" marker-end="url(#arrG)"/>
+<path d="M1030 555 H1145 V360 H1190" class="line sig"/>
+
+<!-- BME -->
+<rect x="1190" y="440" width="345" height="145" class="sensor"/>
+<text x="1362" y="480" text-anchor="middle" class="name">BME280 sensor</text>
+<text x="1225" y="525" class="body">SDA → A4 · SCL → A5</text>
+<text x="1225" y="560" class="small">I²C address tried: 0x76 / 0x77</text>
+<path d="M1030 735 H1125 V525 H1190" class="line i2c" marker-end="url(#arrG)"/>
+
+<!-- Battery and charging -->
+<rect x="1190" y="650" width="345" height="185" class="power"/>
+<text x="1362" y="690" text-anchor="middle" class="name">Battery + charger</text>
+<text x="1225" y="735" class="body">Battery 103040 · 3.7 V</text>
+<text x="1225" y="770" class="body">Charger board marked HW-167</text>
+<text x="1225" y="805" class="small">Physical modules documented</text>
+<path d="M1030 695 H1100 V735 H1190" class="line sense"/>
+<text x="1060" y="680" class="small">A1: divider midpoint</text>
+
+<!-- footer notes -->
+<rect x="65" y="925" width="1470" height="145" class="power"/>
+<text x="95" y="965" class="section">Important — power wiring still needs verification</text>
+<text x="95" y="1005" class="body">The battery, HW-167 charging board and battery-sense input are shown as documented components, not as a verified power path.</text>
+<text x="95" y="1040" class="body">Regulator, protection, grounds, supply rails, divider values and exact charger connections are not inferred here. Confirm against the assembled unit before wiring.</text>
+<text x="64" y="1100" class="small">Solid blue: digital signals · Green: I²C bus · Purple: buzzer signal · Amber: battery measurement / power subsystem reference</text>
+</svg>
