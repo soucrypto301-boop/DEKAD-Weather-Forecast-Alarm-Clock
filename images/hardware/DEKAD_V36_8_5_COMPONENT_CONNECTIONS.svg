@@ -78,8 +78,8 @@
 <rect x="1190" y="650" width="345" height="185" class="power"/>
 <text x="1362" y="690" text-anchor="middle" class="name">Battery + charger</text>
 <text x="1225" y="735" class="body">Battery 103040 · 3.7 V</text>
-<text x="1225" y="770" class="body">Charger board marked HW-167</text>
-<text x="1225" y="805" class="small">Physical modules documented</text>
+<text x="1225" y="770" class="body">2 × 100 kΩ divider · midpoint A1</text>
+<text x="1225" y="805" class="small">Charger board marked HW-167</text>
 <path d="M1030 695 H1100 V735 H1190" class="line sense"/>
 <text x="1060" y="680" class="small">A1: battery-voltage input</text>
 
