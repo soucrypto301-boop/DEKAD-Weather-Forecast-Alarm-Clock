@@ -1,8 +1,8 @@
 # Wiring overview — DEKAD V36.8.5
 
-![DEKAD V36.8.5 component connection overview](../images/hardware/DEKAD_V36_8_5_WIRING.jpg)
+![DEKAD V36.8.5 component connection overview](../images/hardware/DEKAD_V36_8_5_wiring.svg)
 
-This document cross-checks the README wiring diagram against the V36.8.5 firmware. The image is a component-connection overview, **not** a complete or fully firmware-verified electrical schematic. In particular, it omits two signal connections that are defined and used by the firmware: the LCD backlight control on D6 and the DS3231 SQW/INT wake signal on D7. Do not use the image alone as a wiring instruction.
+This document presents the technical wiring diagram for the DEKAD V36.8.5 build and cross-checks it against the firmware. It is a signal-connection diagram, **not** a complete power schematic. D6 controls the LCD backlight, which turns on for 10 seconds whenever any of the three buttons is pressed. D7 carries the DS3231 SQW/INT wake signal. Do not use the image alone as a complete wiring or power-distribution instruction.
 
 ## Controller pinout defined by the firmware
 
@@ -26,16 +26,16 @@ This document cross-checks the README wiring diagram against the V36.8.5 firmwar
 ## Module connections
 
 - **BME280:** I²C on A4/A5. The firmware attempts address 0x76 and then 0x77.
-- **DS3231:** I²C on A4/A5; the firmware also assigns its SQW/INT wake signal to D7. This D7 connection is not shown in the README diagram.
-- **Nokia 5110:** RESET D8, D/C D9, CE D10, DIN D11, CLK D13, and backlight control D6. The D6 backlight-control connection is not shown in the README diagram.
+- **DS3231:** I²C on A4/A5; its SQW/INT wake signal is connected to D7 and wakes the controller.
+- **Nokia 5110:** RESET D8, D/C D9, CE D10, DIN D11, CLK D13, and backlight control D6. The backlight turns on for 10 seconds after any button press.
 - **Buttons:** UP D2, DOWN D3, MENU D4.
 - **Buzzer:** passive buzzer signal D5.
 - **Battery measurement:** the README diagram shows a 1:2 divider made from two 100 kΩ resistors, with the midpoint connected to A1. This agrees with the documented assembled-device arrangement and firmware input. The diagram is illustrative and does not establish the complete battery/charger power routing.
-- **LDR:** shown connected to A0 in the README diagram and described there as physically retained but unused. The current V36.8.5 firmware does not define or read an LDR input; A0 is therefore not a firmware-controlled signal.
+- **LDR:** its wiring has been physically disconnected. Although the LDR/component may remain visible in photographs or older drawings, it is not electrically connected or functional. The current firmware does not define or read an LDR input; A0 is not used for LDR sensing.
 
 ## Comparison with the README diagram
 
-The diagram and firmware agree on the following signal assignments: D2, D3, D4, D5, D8, D9, D10, D11, D13, A1, A4 and A5. The two 100 kΩ battery-divider values and A1 midpoint shown in the diagram also agree with the documented build.
+The technical diagram and firmware agree on the signal assignments D2–D11 (where assigned), D13, A1, A4 and A5. The diagram shows D6 as the LCD backlight control and D7 as the DS3231 SQW/INT wake input. The two 100 kΩ battery-divider values and A1 midpoint shown in the component overview also agree with the documented build.
 
 The diagram is **incomplete** relative to the firmware because it does not show:
 1. **D6 → Nokia 5110 backlight control.**
