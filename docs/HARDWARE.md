@@ -81,6 +81,10 @@ The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. T
 
 The exact regulator part number, charging circuit topology, protection arrangement and complete power-path wiring must be confirmed from the final hardware before definitive electrical specifications are stated.
 
+## Connection infographic
+
+See the [DEKAD V36.8.5 component connection infographic](../images/hardware/DEKAD_V36_8_5_COMPONENT_CONNECTIONS.svg). It shows firmware-defined signal connections and marks the battery/charger power path as unverified where the final wiring has not yet been confirmed.
+
 ## Build photographs
 
 See the photographs in:
