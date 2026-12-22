@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
+<defs><style>
+text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:34px;font-weight:bold}.sub{font-size:18px;fill:#46536a}.head{font-size:22px;font-weight:bold}.body{font-size:18px}.small{font-size:15px;fill:#46536a}.pin{font-size:17px;font-weight:bold}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.box{fill:#f4f7fb;stroke:#718096;stroke-width:2;rx:16}.chip{fill:#e9f1ff;stroke:#3166a5;stroke-width:3;rx:18}.sensor{fill:#eaf7ef;stroke:#32845b;stroke-width:3;rx:18}.warn{fill:#fff6e5;stroke:#c58a27;stroke-width:2;rx:14}
+</style></defs>
+<rect width="1400" height="980" fill="#ffffff"/>
+<text x="60" y="65" class="title">DEKAD V36.8.5 — Wiring overview</text>
+<text x="60" y="98" class="sub">Firmware-defined signal connections for the ATmega328P build. Not a complete power schematic.</text>
+<rect x="470" y="160" width="460" height="610" class="chip"/>
+<text x="700" y="205" text-anchor="middle" class="head">ATmega328P controller</text>
+<text x="700" y="235" text-anchor="middle" class="small">Arduino-compatible board — pin names refer to MCU digital/analogue pins</text>
+<g class="body">
+<text x="510" y="300">D2  — UP button</text><text x="510" y="342">D3  — DOWN button</text><text x="510" y="384">D4  — MENU button</text><text x="510" y="426">D5  — Buzzer</text><text x="510" y="468">D6  — LCD backlight</text><text x="510" y="510">D7  — DS3231 SQW/INT</text><text x="510" y="552">D8  — LCD RESET</text><text x="510" y="594">D9  — LCD D/C</text><text x="510" y="636">D10 — LCD CE</text><text x="510" y="678">D11 — LCD DIN</text><text x="510" y="720">D13 — LCD CLK</text>
+<text x="745" y="300">A1 — Battery sense</text><text x="745" y="342">A4 — I²C SDA</text><text x="745" y="384">A5 — I²C SCL</text>
+</g>
+<rect x="65" y="210" width="310" height="150" class="box"/><text x="220" y="250" text-anchor="middle" class="head">Three buttons</text><text x="95" y="290" class="body">UP → D2</text><text x="95" y="322" class="body">DOWN → D3</text><text x="95" y="354" class="body">MENU → D4</text>
+<rect x="65" y="430" width="310" height="105" class="box"/><text x="220" y="472" text-anchor="middle" class="head">Buzzer</text><text x="95" y="510" class="body">Signal → D5</text>
+<rect x="65" y="610" width="310" height="125" class="box"/><text x="220" y="652" text-anchor="middle" class="head">Nokia 5110 LCD</text><text x="95" y="690" class="body">RESET D8 · D/C D9 · CE D10</text><text x="95" y="720" class="body">DIN D11 · CLK D13 · BL D6</text>
+<rect x="1030" y="210" width="310" height="145" class="sensor"/><text x="1185" y="250" text-anchor="middle" class="head">DS3231 RTC</text><text x="1060" y="292" class="body">SDA → A4 · SCL → A5</text><text x="1060" y="326" class="body">SQW/INT → D7</text>
+<rect x="1030" y="420" width="310" height="125" class="sensor"/><text x="1185" y="460" text-anchor="middle" class="head">BME280</text><text x="1060" y="500" class="body">SDA → A4 · SCL → A5</text><text x="1060" y="530" class="small">Address tried: 0x76, then 0x77</text>
+<rect x="1030" y="610" width="310" height="125" class="box"/><text x="1185" y="650" text-anchor="middle" class="head">Battery measurement</text><text x="1060" y="690" class="body">Divider midpoint → A1</text><text x="1060" y="720" class="small">Divider values/topology unverified</text>
+<path d="M375 285 H430 V300 H470" class="wire" stroke="#3166a5"/><path d="M375 480 H430 V426 H470" class="wire" stroke="#3166a5"/><path d="M375 670 H430 V552 H470" class="wire" stroke="#3166a5"/>
+<path d="M930 342 H980 V292 H1030" class="wire" stroke="#32845b"/><path d="M930 384 H995 V500 H1030" class="wire" stroke="#32845b"/><path d="M930 510 H985 V326 H1030" class="wire" stroke="#32845b"/><path d="M930 300 H985 V690 H1030" class="wire" stroke="#c58a27"/>
+<rect x="65" y="805" width="1275" height="125" class="warn"/>
+<text x="95" y="845" class="head">Important — verify before wiring</text>
+<text x="95" y="880" class="body">This drawing documents signal assignments only. It does not specify power rails, grounds, pull-ups, current limiting, battery charger, regulator, or LCD/BME/RTC supply voltage.</text>
+<text x="95" y="910" class="body">Confirm the actual battery divider and board variant against the assembled unit. Do not use this as a power-distribution or safety schematic.</text>
+</svg>
