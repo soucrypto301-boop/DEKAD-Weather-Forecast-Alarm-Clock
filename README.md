@@ -53,16 +53,15 @@ The detailed formulas, decision rules and calibration rationale are documented i
 
 ## Hardware
 
-The current firmware is written for an **ATmega328P** microcontroller and uses the following principal modules:
+The current firmware is written for an **ATmega328P** microcontroller and uses a BME280 pressure and temperature sensor, a DS3231 real-time clock, a Nokia 5110 monochrome LCD, three control buttons and a passive piezo buzzer. The battery-powered supply includes a voltage regulator; its exact model and the internal power wiring are not specified because the enclosure is closed and those connections cannot be verified from photographs.
 
-- BME280 environmental sensor (pressure and temperature).
-- DS3231 real-time clock.
-- Nokia 5110 LCD.
-- Battery-powered supply and supporting control circuitry.
+### Component connections
 
-The project has evolved through several hardware and firmware iterations. The hardware guide records the firmware-defined pin assignments and identifies the electrical details that still require confirmation from the assembled device. A separate [wiring overview](docs/WIRING.md) visualises the signal connections without guessing the unverified power circuitry.
+The diagram below summarises the firmware-defined signal connections. The battery/charger area is illustrative only: it is not a verified power schematic. The LDR remains physically connected but is no longer used by the firmware, and the indicator LEDs on the controller and RTC boards were removed to reduce battery consumption.
 
-See [Hardware documentation](docs/HARDWARE.md).
+![DEKAD V36.8.5 component connections — signal map and illustrative power section](images/hardware/DEKAD_V36_8_5_COMPONENT_CONNECTIONS.svg)
+
+See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits.
 
 ## Firmware
 
