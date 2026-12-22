@@ -35,15 +35,17 @@ This document presents the technical wiring diagram for the DEKAD V36.8.5 build 
 - **Battery measurement:** the component-connection diagram identifies the battery-voltage input at A1. The assembled device uses a 1:2 divider made from two 100 kΩ resistors, with the midpoint connected to A1. This agrees with the documented assembled-device arrangement and firmware input. The diagram is illustrative and does not establish the complete battery/charger power routing.
 - **LDR:** its wiring has been physically disconnected. Although the LDR/component may remain visible in photographs or older drawings, it is not electrically connected or functional. The current firmware does not define or read an LDR input; A0 is not used for LDR sensing.
 
-## Comparison with the README diagram
+## Relationship with the README diagram
 
-The technical diagram and firmware agree on the signal assignments D2–D11 (where assigned), D13, A1, A4 and A5. The diagram shows D6 as the LCD backlight control and D7 as the DS3231 SQW/INT wake input. The two 100 kΩ battery-divider values and A1 midpoint shown in the component overview also agree with the documented build.
+The README uses a **visual component diagram** with photographs of the actual controller, DS3231 module, BME280 sensor and battery. This document uses a separate **technical wiring diagram**, without component photographs, to make the pin assignments and signal paths easier to inspect.
 
-The technical diagram includes the two signal connections that were previously absent from the component overview:
-1. **D6 → Nokia 5110 backlight control** (10-second activation after any button press).
-2. **D7 → DS3231 SQW/INT wake signal.**
+Both diagrams represent the same V36.8.5 signal assignments and must remain consistent with the firmware:
+- D6 → Nokia 5110 backlight control (10-second activation after any button press).
+- D7 → DS3231 SQW/INT wake signal.
+- A4 (SDA) and A5 (SCL) → shared I²C bus for both the DS3231 and BME280.
+- A1 → battery-voltage measurement input, with the documented 1:2 divider.
 
-The LDR is no longer connected. Do not interpret older photographs or drawings that show it near A0 as a current electrical connection.
+The LDR wiring is physically disconnected and is not functional. Do not interpret older photographs or drawings that show it near A0 as a current electrical connection.
 
 ## Electrical details not fully established by the diagram
 
