@@ -60,9 +60,9 @@ The source is intended to be published unchanged from the version installed and 
 
 ## Project history and inspiration
 
-DEKAD grew from the idea of adapting a traditional alarm clock into a compact weather instrument. The Weather Forecast Arduino Clock by **LenkaDesign** was an early conceptual inspiration. DEKAD has since developed into its own hardware and firmware implementation, with a substantially adapted pressure-trend and Zambretti forecasting approach.
+DEKAD grew from the idea of adapting a traditional alarm clock into a compact weather instrument. The [Weather Forecast Arduino Clock by LenkaDesign](https://github.com/LenkaDesign/Weather-Forecast-Arduino-Clock) was an early conceptual inspiration. DEKAD has since developed into its own hardware and firmware implementation, with a substantially adapted pressure-trend and Zambretti forecasting approach. We are grateful to LenkaDesign for sharing the original project. See [Credits and acknowledgements](docs/CREDITS.md) for details.
 
-Further background and acknowledgements will be recorded in [Project history](docs/HISTORY.md) and [Credits](docs/CREDITS.md).
+Further background and acknowledgements are recorded in [Project history](docs/HISTORY.md) and [Credits](docs/CREDITS.md).
 
 ## Repository layout
 
