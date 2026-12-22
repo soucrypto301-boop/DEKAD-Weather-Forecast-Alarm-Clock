@@ -59,7 +59,7 @@ The current firmware is written for an **ATmega328P** microcontroller and uses a
 
 The diagram below summarises the firmware-defined signal connections. The battery/charger area is illustrative only: it is not a verified power schematic. The LDR remains physically connected but is no longer used by the firmware, and the indicator LEDs on the controller and RTC boards were removed to reduce battery consumption.
 
-![DEKAD SmartClock Edition V36.8.5 — diagrama ilustrado de ligações](images/dekad_wiring_v36_8_5_q85.jpg)
+![DEKAD SmartClock Edition V36.8.5 — diagrama ilustrado de ligações](images/hardware/DEKAD_V36_8_5_WIRING.jpg)
 
 See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits.
 
