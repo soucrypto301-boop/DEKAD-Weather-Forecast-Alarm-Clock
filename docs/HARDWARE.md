@@ -12,10 +12,11 @@ The firmware identifies the following principal hardware:
 - BME280 pressure and temperature sensor.
 - DS3231 real-time clock module.
 - Nokia 5110 monochrome LCD, driven by the Adafruit PCD8544 library.
-- LDR (light-dependent resistor) input.
 - Buzzer for the alarm.
 - Three physical control buttons.
 - Battery-voltage measurement input.
+
+An LDR is visible in the supplied build photographs, but the V36.8.5 source does not define an LDR input or show it participating in the firmware. Its electrical connection and current role therefore remain unverified.
 
 The DS3231 and BME280 communicate over the I²C bus. The LCD uses a separate, software-configured serial interface.
 
@@ -39,13 +40,13 @@ The following assignments are taken directly from the V36.8.5 source code.
 | A1 | Battery-voltage measurement |
 | A4 / A5 | I²C SDA / SCL (ATmega328P hardware I²C) |
 
-The firmware also uses the analogue input circuitry for battery-voltage measurement. The LDR is visible in the build photographs; its exact connection should be confirmed against the final assembled wiring before a definitive pin assignment is published.
+The firmware attempts to initialise the BME280 at I²C address **0x76**, then **0x77** if the first address is not detected.
 
 ## Sensors and timekeeping
 
 ### BME280
 
-The firmware reads the BME280 directly over I²C and performs Bosch-style temperature and pressure compensation in software. The sensor is placed in forced mode for measurements and returned to sleep afterwards to reduce power consumption.
+The firmware reads the BME280 directly over I²C and performs temperature and pressure compensation in software. The sensor is placed in forced mode for measurements and returned to sleep afterwards to reduce power consumption.
 
 Pressure is compensated to sea-level pressure using an altitude setting of **80 metres** in the current source. This is an installation parameter, not a universal value.
 
@@ -65,7 +66,9 @@ The three buttons are assigned to UP (D2), DOWN (D3) and MENU (D4). The buzzer i
 
 The firmware uses the ATmega328P power-down sleep mode. The DS3231 alarm interrupt and the physical buttons can wake the controller. The BME280 is placed in sleep mode between forced measurements.
 
-The source defines a normal overnight sleep period from **00:00 to 06:00**. Battery voltage is sampled at 15-minute intervals while the device is active.
+The normal overnight sleep period is **00:00 to 06:00**. The device enters this sleep path while the RTC reports a time before 06:00 and the backlight is off. Battery voltage is sampled at **15-minute intervals while the main loop is active**.
+
+The weather sensor is normally sampled every **20 minutes**. The firmware keeps 21 pressure-history entries, representing approximately seven hours at that sampling interval. A final measurement is taken before entering overnight sleep when a measurement has not already been recorded in that minute.
 
 The exact battery chemistry, capacity, regulator part number, charging circuit and complete power-path wiring must be confirmed from the final hardware before they are specified here. The photographs show the physical assembly, but are not sufficient on their own to establish every electrical connection or rating.
 
@@ -82,9 +85,9 @@ See the photographs in:
 Before treating this guide as a complete wiring reference, confirm:
 
 1. The exact controller board variant and operating voltage.
-2. The LDR pin and its resistor-divider arrangement.
+2. The LDR wiring and whether it has any function in the current build.
 3. The battery, charger and regulator topology, including component ratings.
-4. The exact BME280 breakout-board variant and I²C address.
+4. The exact BME280 breakout-board variant and its detected I²C address.
 5. The final physical wiring against the pin table above.
 
 This guide records the current firmware-defined interface and the observed build. It does not replace a verified circuit schematic.
