@@ -22,6 +22,22 @@ The current documented firmware release is **V36.8.5**.
 
 DEKAD is designed as a self-contained instrument. Firmware V36.8.5 does **not** use Wi-Fi, an Internet connection or a weather API to produce its forecasts.
 
+## Offline by design
+
+DEKAD is deliberately designed to forecast the weather without an Internet connection. This is a core design decision, not a missing feature.
+
+The clock derives its forecast from atmospheric pressure measured by its own sensor and from the pressure trend recorded over time. It does not need Wi-Fi, a router, a cloud service or a third-party weather API.
+
+This offline approach has several practical benefits:
+
+- **Autonomy:** the instrument continues to operate when there is no network connection.
+- **Resilience:** forecasts do not depend on remote servers, API availability, account access or changes to online services.
+- **Privacy:** the clock does not need to send readings or device data to an external service.
+- **Power efficiency:** avoiding network hardware and repeated wireless connections helps keep the design suitable for battery-powered operation.
+- **A forecast derived on site:** the result is based on the pressure evolution measured by the instrument itself, rather than a downloaded forecast for a wider area.
+
+DEKAD is not intended to replace professional meteorological services or numerical weather prediction. It is a standalone barometric instrument that interprets local pressure trends using an adapted Zambretti method. Its output is an indication of likely weather changes, not a guarantee of conditions at a particular place or time.
+
 ## How the forecast works
 
 DEKAD evaluates changes in atmospheric pressure rather than retrieving a forecast from an online service. It calculates a Zambretti index from pressure and pressure tendency, then maps the result to one of three display categories.
