@@ -123,7 +123,7 @@ The electronic board visible above the display and the other exposed components 
 
 ## Firmware
 
-The intended release source file is:
+The V36.8.5 reference firmware source file is:
 
 `firmware/DEKAD_V36_8_5_CALENDARIO_FIXO_DIA_21.ino`
 
