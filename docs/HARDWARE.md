@@ -4,7 +4,7 @@ This document describes the hardware evidenced by the DEKAD V36.8.5 firmware and
 
 ## Main architecture
 
-The current V36.8.5 build is based on an **ATmega328P** microcontroller, not an ESP32-C3. The controller is integrated into the case of a repurposed twin-bell alarm clock.
+The current V36.8.5 build is based on an **ATmega328P** microcontroller. The controller is integrated into the case of a repurposed twin-bell alarm clock.
 
 The firmware identifies the following principal hardware:
 
