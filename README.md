@@ -60,26 +60,48 @@ The current firmware is written for an **ATmega328P** microcontroller and uses a
 
 The diagram below summarises the firmware-defined signal connections. The battery/charger area is illustrative only: it is not a verified power schematic. The LDR remains physically connected but is no longer used by the firmware, and the indicator LEDs on the controller and RTC boards were removed to reduce battery consumption.
 
-![DEKAD SmartClock Edition V36.8.5 — diagrama ilustrado de ligações](images/hardware/DEKAD_V36_8_5_WIRING.jpg)
+<p align="center">
+  <img src="images/hardware/DEKAD_V36_8_5_WIRING.jpg" width="640" alt="DEKAD V36.8.5 component connection overview">
+</p>
 
 See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits.
 
 ## Display gallery
 
-The gallery shows the main clock screen and the three forecast presentations (**SUNNY**, **RAIN** and **CLOUDY**).
+The four photographs below document the normal main screen and the three forecast presentations. They are displayed at a reduced width to keep the README compact.
 
-- [Main screen / status](images/display/DEKAD_MAIN_SCREEN_STATUS.jpg)
-- [Sunny forecast](images/display/DEKAD_SUN_FORECAST.jpg)
-- [Rain forecast](images/display/DEKAD_RAIN_FORECAST.jpg)
-- [Cloudy forecast](images/display/DEKAD_CLOUDY_FORECAST.jpg)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="images/display/DEKAD_MAIN_SCREEN_STATUS.jpg" width="260" alt="DEKAD main clock screen showing the time">
+      <br><sub>Main screen — time and status</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="images/display/DEKAD_SUN_FORECAST.jpg" width="260" alt="DEKAD sunny forecast display">
+      <br><sub>Sunny forecast</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="images/display/DEKAD_RAIN_FORECAST.jpg" width="260" alt="DEKAD rain forecast display">
+      <br><sub>Rain forecast</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="images/display/DEKAD_CLOUDY_FORECAST.jpg" width="260" alt="DEKAD cloudy forecast display">
+      <br><sub>Cloudy forecast</sub>
+    </td>
+  </tr>
+</table>
 
 ## Alarm clock
 
-DEKAD also functions as an alarm clock. When the alarm is enabled, a small alarm-clock icon appears in the upper-right corner of the main LCD screen, beside the time. The DS3231 provides the alarm timing and wake-up signal, while the passive buzzer provides the audible alert.
+DEKAD is also a functional alarm clock. When the alarm is enabled, a small alarm-clock icon appears in the upper-right corner of the main LCD screen, beside the time. The DS3231 provides the alarm timing and wake-up signal, while the passive buzzer provides the audible alert.
 
 The photograph below shows the actual LCD appearance with the alarm enabled.
 
-![DEKAD Nokia 5110 display with the alarm enabled](images/display/DEKAD_ALARM_ENABLED.jpg)
+<p align="center">
+  <img src="images/display/DEKAD_ALARM_ENABLED.jpg" width="260" alt="DEKAD Nokia 5110 display with the alarm enabled">
+</p>
 
 ## Firmware
 
@@ -104,7 +126,7 @@ DEKAD/
 ├── images/
 │   ├── construction/  # Build and assembly photographs
 │   ├── hardware/      # Components, hardware details and wiring diagram
-│   └── display/       # Display and interface photographs
+│   └── display/       # Main screen, forecast and alarm photographs
 └── data/
     └── era5/          # Supporting climate data, where redistribution is appropriate
 ```
