@@ -12,9 +12,10 @@ The firmware identifies the following principal hardware:
 - BME280 pressure and temperature sensor.
 - DS3231 real-time clock module.
 - Nokia 5110 monochrome LCD, driven by the Adafruit PCD8544 library.
-- Buzzer for the alarm.
+- Passive piezoelectric buzzer for audible alarms and alerts.
 - Three physical control buttons.
 - Battery-voltage measurement input.
+- Rechargeable battery and charging module.
 
 An LDR is visible in the supplied build photographs, but the V36.8.5 source does not define an LDR input or show it participating in the firmware. Its electrical connection and current role therefore remain unverified.
 
@@ -29,7 +30,7 @@ The following assignments are taken directly from the V36.8.5 source code.
 | D2 | UP button |
 | D3 | DOWN button |
 | D4 | MENU button |
-| D5 | Buzzer |
+| D5 | Passive buzzer drive |
 | D6 | LCD backlight control |
 | D7 | DS3231 SQW/INT wake input |
 | D8 | Nokia 5110 LCD reset |
@@ -56,11 +57,13 @@ The DS3231 provides timekeeping and alarm/wake functions. Its SQW/INT output is 
 
 The real-time clock is also used to timestamp pressure-history samples, allowing the firmware to retain meaningful 3-hour and 6-hour comparisons across the overnight sleep period.
 
-## Display and controls
+## Display, controls and audible alerts
 
 The Nokia 5110 LCD is driven by the Adafruit PCD8544 library and uses the pin assignments listed above. The firmware controls its backlight separately.
 
-The three buttons are assigned to UP (D2), DOWN (D3) and MENU (D4). The buzzer is connected to D5.
+The three buttons are assigned to UP (D2), DOWN (D3) and MENU (D4). A **passive piezoelectric buzzer** is driven from D5. Unlike an active buzzer, a passive buzzer requires an alternating drive signal (for example, a generated tone) to produce sound.
+
+No project-specific photograph of the installed buzzer is currently available. If an illustrative reference image is added later, it must be clearly labelled as generic and not as a photograph of the exact installed part.
 
 ## Power management
 
@@ -70,7 +73,13 @@ The normal overnight sleep period is **00:00 to 06:00**. The device enters this 
 
 The weather sensor is normally sampled every **20 minutes**. The firmware keeps 21 pressure-history entries, representing approximately seven hours at that sampling interval. A final measurement is taken before entering overnight sleep when a measurement has not already been recorded in that minute.
 
-The exact battery chemistry, capacity, regulator part number, charging circuit and complete power-path wiring must be confirmed from the final hardware before they are specified here. The photographs show the physical assembly, but are not sufficient on their own to establish every electrical connection or rating.
+### Battery and charging
+
+The repository includes photographs of the battery marked **103040** and the charging board marked **HW-167**. These names describe the visible markings/model identification in the photographs; they do not, by themselves, verify the complete electrical design, protection features, charging current, or safe operating limits.
+
+The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. Treat this as the manufacturer's marking rather than an independently measured capacity.
+
+The exact regulator part number, charging circuit topology, protection arrangement and complete power-path wiring must be confirmed from the final hardware before definitive electrical specifications are stated.
 
 ## Build photographs
 
@@ -86,8 +95,9 @@ Before treating this guide as a complete wiring reference, confirm:
 
 1. The exact controller board variant and operating voltage.
 2. The LDR wiring and whether it has any function in the current build.
-3. The battery, charger and regulator topology, including component ratings.
+3. The battery, charger and regulator topology, including component ratings and protection.
 4. The exact BME280 breakout-board variant and its detected I²C address.
 5. The final physical wiring against the pin table above.
+6. The buzzer's exact part number and its drive circuit, if a full component-level specification is required.
 
 This guide records the current firmware-defined interface and the observed build. It does not replace a verified circuit schematic.
