@@ -60,7 +60,7 @@ The current firmware is written for an **ATmega328P** microcontroller and uses t
 - Nokia 5110 LCD.
 - Battery-powered supply and supporting control circuitry.
 
-The project has evolved through several hardware and firmware iterations. The hardware guide records the firmware-defined pin assignments and identifies the electrical details that still require confirmation from the assembled device.
+The project has evolved through several hardware and firmware iterations. The hardware guide records the firmware-defined pin assignments and identifies the electrical details that still require confirmation from the assembled device. A separate [wiring overview](docs/WIRING.md) visualises the signal connections without guessing the unverified power circuitry.
 
 See [Hardware documentation](docs/HARDWARE.md).
 
@@ -83,10 +83,10 @@ DEKAD grew from the idea of adapting a traditional alarm clock into a compact we
 ```text
 DEKAD/
 ├── firmware/          # Intended location for the released firmware
-├── docs/              # Hardware, algorithm, calibration and credits
+├── docs/              # Hardware, wiring, algorithm, calibration and credits
 ├── images/
 │   ├── construction/  # Build and assembly photographs
-│   ├── hardware/      # Components and hardware details
+│   ├── hardware/      # Components, hardware details and wiring diagram
 │   └── display/       # Display and interface photographs
 └── data/
     └── era5/          # Supporting climate data, where redistribution is appropriate
