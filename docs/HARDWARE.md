@@ -17,7 +17,9 @@ The firmware identifies the following principal hardware:
 - Battery-voltage measurement input.
 - Rechargeable battery and charging module.
 
-An LDR is visible in the supplied build photographs, but the V36.8.5 source does not define an LDR input or show it participating in the firmware. Its electrical connection and current role therefore remain unverified.
+An LDR remains physically connected in the build, but its use was discontinued in the firmware to reduce battery consumption. It is not currently used for sensing or backlight control.
+
+The indicator LEDs on both the Arduino-compatible controller board and the DS3231 RTC module were also removed as a battery-saving measure, avoiding their continuous indicator-light consumption.
 
 The DS3231 and BME280 communicate over the I²C bus. The LCD uses a separate, software-configured serial interface.
 
@@ -77,9 +79,24 @@ The weather sensor is normally sampled every **20 minutes**. The firmware keeps 
 
 The repository includes photographs of the battery marked **103040** and the charging board marked **HW-167**. These names describe the visible markings/model identification in the photographs; they do not, by themselves, verify the complete electrical design, protection features, charging current, or safe operating limits.
 
+<figure>
+  <img src="../images/hardware/DEKAD_BATTERY_103040.jpg" alt="DEKAD battery marked 103040" width="48%">
+  <img src="../images/hardware/DEKAD_BATTERY_CHARGER_BOARD.jpg" alt="DEKAD charging board marked HW-167" width="48%">
+  <figcaption>Photographs of the installed battery and charging board.</figcaption>
+</figure>
+
 The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. Treat this as the manufacturer's marking rather than an independently measured capacity.
 
-The exact regulator part number, charging circuit topology, protection arrangement and complete power-path wiring must be confirmed from the final hardware before definitive electrical specifications are stated.
+The power arrangement includes a voltage regulator, which should be represented in the documentation as part of the supply chain. Since the enclosure is closed and no internal photographs of the power wiring are available, the exact regulator model, charging topology, protection arrangement and detailed wiring cannot be visually verified. We will therefore identify the regulator generically and use an explicitly illustrative diagram rather than presenting unverified wiring as a measured schematic.
+
+## Battery-saving hardware changes
+
+The following physical or functional changes were made to reduce consumption:
+
+- LDR remains connected, but its use was discontinued in firmware.
+- The indicator LED was removed from the Arduino-compatible controller board.
+- The indicator LED was removed from the DS3231 RTC module.
+- The BME280 is returned to sleep between measurements, and the controller uses power-down sleep overnight.
 
 ## Connection infographic
 
@@ -95,13 +112,11 @@ See the photographs in:
 
 ## Verification notes
 
-Before treating this guide as a complete wiring reference, confirm:
+Documentation limits:
 
-1. The exact controller board variant and operating voltage.
-2. The LDR wiring and whether it has any function in the current build.
-3. The battery, charger and regulator topology, including component ratings and protection.
-4. The exact BME280 breakout-board variant and its detected I²C address.
-5. The final physical wiring against the pin table above.
-6. The buzzer's exact part number and its drive circuit, if a full component-level specification is required.
+- The battery, charging board and voltage regulator are documented using the available component photographs and project information.
+- The internal power wiring is not photographed because the enclosure is already closed. Any power illustration must be labelled as illustrative, not as a verified circuit schematic.
+- The exact regulator model and detailed power-path topology are left unspecified unless independently confirmed.
+- The firmware-defined signal pin assignments remain documented separately from the illustrative power arrangement.
 
 This guide records the current firmware-defined interface and the observed build. It does not replace a verified circuit schematic.

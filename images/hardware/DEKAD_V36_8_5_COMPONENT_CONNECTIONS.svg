@@ -33,7 +33,7 @@
 <text x="615" y="592" class="body">D7  · RTC SQW/INT</text>
 <text x="615" y="630" class="body">D8–D11, D13 · LCD</text>
 <line x1="800" y1="660" x2="800" y2="790" stroke="#b7c8df" stroke-width="2"/>
-<text x="835" y="695" class="body">A1 · Battery sense</text>
+<text x="835" y="695" class="body">A1 · Battery-voltage input</text>
 <text x="835" y="735" class="body">A4 · I²C SDA</text>
 <text x="835" y="775" class="body">A5 · I²C SCL</text>
 
@@ -79,12 +79,12 @@
 <text x="1225" y="770" class="body">Charger board marked HW-167</text>
 <text x="1225" y="805" class="small">Physical modules documented</text>
 <path d="M1030 695 H1100 V735 H1190" class="line sense"/>
-<text x="1060" y="680" class="small">A1: divider midpoint</text>
+<text x="1060" y="680" class="small">A1: battery-voltage input</text>
 
 <!-- footer notes -->
 <rect x="65" y="925" width="1470" height="145" class="power"/>
-<text x="95" y="965" class="section">Important — power wiring still needs verification</text>
-<text x="95" y="1005" class="body">The battery, HW-167 charging board and battery-sense input are shown as documented components, not as a verified power path.</text>
-<text x="95" y="1040" class="body">Regulator, protection, grounds, supply rails, divider values and exact charger connections are not inferred here. Confirm against the assembled unit before wiring.</text>
+<text x="95" y="965" class="section">Illustrative power section — not a verified schematic</text>
+<text x="95" y="1005" class="body">The supply includes a voltage regulator; its exact model and the battery/charger wiring are not specified.</text>
+<text x="95" y="1040" class="body">The LDR remains connected but is unused by firmware; controller and RTC indicator LEDs were removed to save power.</text>
 <text x="64" y="1100" class="small">Solid blue: digital signals · Green: I²C bus · Purple: buzzer signal · Amber: battery measurement / power subsystem reference</text>
 </svg>
