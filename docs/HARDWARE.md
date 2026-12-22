@@ -17,7 +17,7 @@ The firmware identifies the following principal hardware:
 - Battery-voltage measurement input.
 - Rechargeable battery and charging module.
 
-An LDR remains physically connected in the build, but its use was discontinued in the firmware to reduce battery consumption. It is not currently used for sensing or backlight control.
+The LDR wiring has been physically disconnected. The LDR may remain visible in photographs or as a physical component, but it is not electrically connected and is not functional.
 
 The indicator LEDs on both the Arduino-compatible controller board and the DS3231 RTC module were also removed as a battery-saving measure, avoiding their continuous indicator-light consumption.
 
@@ -61,7 +61,7 @@ The real-time clock is also used to timestamp pressure-history samples, allowing
 
 ## Display, controls and audible alerts
 
-The Nokia 5110 LCD is driven by the Adafruit PCD8544 library and uses the pin assignments listed above. The firmware controls its backlight separately.
+The Nokia 5110 LCD is driven by the Adafruit PCD8544 library and uses the pin assignments listed above. Its backlight is controlled through D6: pressing any of the three buttons turns it on for 10 seconds, after which it switches off automatically. The LDR is not involved.
 
 The three buttons are assigned to UP (D2), DOWN (D3) and MENU (D4). A **passive piezoelectric buzzer** is driven from D5. Unlike an active buzzer, a passive buzzer requires an alternating drive signal (for example, a generated tone) to produce sound.
 
@@ -95,7 +95,7 @@ The power arrangement includes a voltage regulator. A photograph of the regulato
 
 The following physical or functional changes were made to reduce consumption:
 
-- LDR remains connected, but its use was discontinued in firmware.
+- LDR wiring is physically disconnected and the sensor is non-functional.
 - The indicator LED was removed from the Arduino-compatible controller board.
 - The indicator LED was removed from the DS3231 RTC module.
 - The BME280 is returned to sleep between measurements, and the controller uses power-down sleep overnight.
