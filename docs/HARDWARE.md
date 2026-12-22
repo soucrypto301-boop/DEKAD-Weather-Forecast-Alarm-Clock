@@ -87,6 +87,8 @@ The repository includes photographs of the battery marked **103040** and the cha
 
 The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. Treat this as the manufacturer's marking rather than an independently measured capacity.
 
+The assembled DEKAD currently provides **approximately 10 days of autonomy per full charge**, measured from a full charge until the battery is exhausted. This is an observed runtime for the present build and battery, not a guaranteed or independently standardised specification. Runtime can vary with the actual cell capacity and condition, component variation and usage. The 1200 mAh printed rating has not been independently capacity-tested.
+
 The power arrangement includes a voltage regulator. A photograph of the regulator used in the DEKAD build is available at [DEKAD_VOLTAGE_REGULATOR.jpg](../images/hardware/DEKAD_VOLTAGE_REGULATOR.jpg). The photograph documents the physical component; the complete charging topology, protection arrangement and detailed internal wiring are not established by that photograph alone. The connection infographic therefore remains illustrative for the power path rather than a verified circuit schematic.
 
 ## Battery-saving hardware changes
