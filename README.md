@@ -56,6 +56,10 @@ The detailed formulas, decision rules and calibration rationale are documented i
 
 The current firmware is written for an **ATmega328P** microcontroller and uses a BME280 pressure and temperature sensor, a DS3231 real-time clock, a Nokia 5110 monochrome LCD, three control buttons and a passive piezo buzzer. The clock is powered by a rechargeable 3.7 V / 1200 mAh battery (103040 marking), with an HW-167 charging board and a voltage regulator. Battery voltage is measured at A1 through a divider made from **two 100 kΩ resistors**. The divider arrangement and battery-voltage measurement have been checked on the assembled device; the firmware applies the validated calibration and samples the battery every 15 minutes while active. The exact regulator model and complete internal power routing are documented cautiously in the hardware notes because the enclosure is closed.
 
+### Battery life
+
+The assembled DEKAD unit currently achieves **approximately 10 days of operation per full charge**, measured from a full charge until the battery is exhausted. This is an observed result from the existing 3.7 V / 1200 mAh (103040-marked) battery, not a guaranteed specification. Actual runtime may vary with battery condition, true cell capacity, component variation and usage.
+
 ### Component connections
 
 The diagram below summarises the firmware-defined signal connections. The battery/charger area is illustrative only: it is not a verified power schematic. The LDR remains physically connected but is no longer used by the firmware, and the indicator LEDs on the controller and RTC boards were removed to reduce battery consumption.
