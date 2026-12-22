@@ -103,6 +103,24 @@ The photograph below shows the actual LCD appearance with the alarm enabled.
   <img src="images/display/DEKAD_ALARM_ENABLED.jpg" width="260" alt="DEKAD Nokia 5110 display with the alarm enabled">
 </p>
 
+## Finished build — Steampunk edition
+
+The photographs below show the completed DEKAD clock from the front and rear. The front view highlights the finished presentation; the rear view documents the external BME280 sensor.
+
+<p align="center">
+  <img src="images/construction/DEKAD_FINAL_STEAMPUNK.jpg" width="320" alt="Completed DEKAD clock, front view — Steampunk edition">
+  <br><sub>Completed DEKAD — front view</sub>
+</p>
+
+<p align="center">
+  <img src="images/construction/DEKAD_REAR_BME280.jpg" width="320" alt="Rear view of DEKAD showing the external BME280 sensor">
+  <br><sub>Rear view — external BME280 sensor</sub>
+</p>
+
+### Steampunk decorative elements
+
+The electronic board visible above the display and the other exposed components on the front are decorative elements. They are not part of the functional DEKAD circuitry and were added to create its Steampunk-inspired appearance. The external BME280 sensor, shown in the rear view, is functional and measures atmospheric pressure and temperature.
+
 ## Firmware
 
 The intended release source file is:
