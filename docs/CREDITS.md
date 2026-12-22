@@ -23,7 +23,7 @@ This comparison rules out exact bitmap-array reuse. It does not, by itself, esta
 
 The firmware comparison performed so far found a substantially different implementation and did not identify copied code blocks from the inspected LenkaDesign source files. This is a source review, not a formal proof of independent authorship or a complete audit of every historical revision and dependency.
 
-A complete inventory of software libraries, hardware modules and their respective licences remains to be checked before a public release.
+The firmware dependency and licence review is documented in [Software dependencies and licence inventory](DEPENDENCIES.md). The exact Arduino AVR core, Adafruit GFX, Adafruit BusIO and AVR toolchain versions used for the reference build still need to be recorded.
 
 The original LenkaDesign repository is distributed under GPL-3.0. This acknowledgement does not incorporate its code or assets into DEKAD, and does not replace or alter the licences of third-party works. Any future reuse of original code or assets must be reviewed against their applicable licence terms.
 
