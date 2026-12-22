@@ -138,7 +138,7 @@ DEKAD grew from the idea of adapting a traditional alarm clock into a compact we
 ```text
 DEKAD/
 ├── firmware/          # V36.8.5 reference firmware
-├── docs/              # Hardware, wiring, algorithm, calibration and credits
+├── docs/              # Hardware, wiring, algorithm, calibration, credits and dependencies
 ├── images/
 │   ├── construction/  # Build and assembly photographs
 │   ├── hardware/      # Components, hardware details and wiring diagram
@@ -158,7 +158,7 @@ The repository is being prepared for a complete technical release. It remains pr
 
 The project documentation, third-party components and software dependencies are being reviewed before a repository licence is selected. Until a licence file is added, no permission to reuse, modify or redistribute this project should be assumed.
 
-Third-party libraries and original project inspiration are acknowledged in the relevant documentation.
+Third-party libraries and original project inspiration are acknowledged in the relevant documentation. See [software dependencies and licence inventory](docs/DEPENDENCIES.md) for the V36.8.5 dependency review.
 
 ---
 
