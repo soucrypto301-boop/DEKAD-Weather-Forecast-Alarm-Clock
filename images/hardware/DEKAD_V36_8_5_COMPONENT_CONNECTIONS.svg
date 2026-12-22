@@ -54,16 +54,18 @@
 <text x="235" y="733" text-anchor="middle" class="name">Nokia 5110 LCD</text>
 <text x="100" y="775" class="body">RESET D8 · D/C D9 · CE D10</text>
 <text x="100" y="810" class="body">DIN D11 · CLK D13</text>
-<text x="100" y="845" class="body">Backlight D6</text>
+<text x="100" y="845" class="body">Backlight D6 · on for 10 s after any button</text>
 <path d="M405 780 H500 V630 H570" class="line sig"/>
+<path d="M570 554 H520 V845 H405" class="line sig"/>
 
 <!-- RTC -->
 <rect x="1190" y="215" width="345" height="165" class="sensor"/>
 <text x="1362" y="255" text-anchor="middle" class="name">DS3231 RTC</text>
 <text x="1225" y="300" class="body">SDA → A4 · SCL → A5</text>
 <text x="1225" y="340" class="body">SQW/INT → D7</text>
-<path d="M1030 592 H1110 V300 H1190" class="line i2c" marker-end="url(#arrG)"/>
-<path d="M1030 555 H1145 V360 H1190" class="line sig"/>
+<path d="M1030 735 H1110 V300 H1190" class="line i2c" marker-end="url(#arrG)"/>
+<path d="M1030 775 H1125 V525 H1190" class="line i2c" marker-end="url(#arrG)"/>
+<path d="M1030 592 H1145 V360 H1190" class="line sig"/>
 
 <!-- BME -->
 <rect x="1190" y="440" width="345" height="145" class="sensor"/>
@@ -85,6 +87,6 @@
 <rect x="65" y="925" width="1470" height="145" class="power"/>
 <text x="95" y="965" class="section">Illustrative power section — not a verified schematic</text>
 <text x="95" y="1005" class="body">The supply includes a voltage regulator; its exact model and the battery/charger wiring are not specified.</text>
-<text x="95" y="1040" class="body">The LDR remains connected but is unused by firmware; controller and RTC indicator LEDs were removed to save power.</text>
+<text x="95" y="1040" class="body">The LDR wiring has been physically disconnected and is not functional. Controller and RTC indicator LEDs were removed to save power.</text>
 <text x="64" y="1100" class="small">Solid blue: digital signals · Green: I²C bus · Purple: buzzer signal · Amber: battery measurement / power subsystem reference</text>
 </svg>
