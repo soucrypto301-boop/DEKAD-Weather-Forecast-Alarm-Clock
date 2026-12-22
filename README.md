@@ -66,14 +66,20 @@ See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WI
 
 ## Display gallery
 
-The gallery documents the Nokia 5110 display in its main clock view, the three forecast categories (**SUNNY**, **RAIN** and **CLOUDY**) and the alarm-enabled state. The alarm icon appears in the upper-right area of the main screen when the alarm is enabled.
+The gallery shows the main clock screen and the three forecast presentations (**SUNNY**, **RAIN** and **CLOUDY**).
 
 - [Main screen / status](images/display/DEKAD_MAIN_SCREEN_STATUS.jpg)
 - [Sunny forecast](images/display/DEKAD_SUN_FORECAST.jpg)
-- [Sunny main-screen presentation](images/display/DEKAD_SUN_MAIN_SCREEN.jpg)
 - [Rain forecast](images/display/DEKAD_RAIN_FORECAST.jpg)
 - [Cloudy forecast](images/display/DEKAD_CLOUDY_FORECAST.jpg)
-- [Alarm enabled](images/display/DEKAD_ALARM_ENABLED.jpg)
+
+## Alarm clock
+
+DEKAD also functions as an alarm clock. When the alarm is enabled, a small alarm-clock icon appears in the upper-right corner of the main LCD screen, beside the time. The DS3231 provides the alarm timing and wake-up signal, while the passive buzzer provides the audible alert.
+
+The photograph below shows the actual LCD appearance with the alarm enabled.
+
+![DEKAD Nokia 5110 display with the alarm enabled](images/display/DEKAD_ALARM_ENABLED.jpg)
 
 ## Firmware
 
