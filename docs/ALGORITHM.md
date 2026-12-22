@@ -33,7 +33,9 @@ For each available window, the pressure tendency is:
 
 The stored/displayed tendency is expressed in tenths of hPa. A positive value means rising pressure; a negative value means falling pressure.
 
-Each window maintains its own hysteresis state. The 3-hour direction does not overwrite the 6-hour direction, or vice versa. If a window has no suitable historical sample, its previous direction is retained and that window is not used as a newly measured trend.
+Each window maintains its own hysteresis state. The 3-hour direction does not overwrite the 6-hour direction, or vice versa. If a window has no suitable historical sample, its previous direction is retained and that window is not used as a newly measured trend. Both direction memories initialise to steady after a controller restart or reset.
+
+The firmware stores 21 samples, normally collected every 20 minutes, giving approximately seven hours of pressure history. The history is held in RAM; it is not a persistent EEPROM record.
 
 ## 3. Trend-direction hysteresis
 
@@ -110,7 +112,7 @@ The seasonal steady-pressure thresholds were selected after comparing candidate 
 
 The adopted settings are **Z10 / Z12 / Z14 / Z11** for winter, spring, summer and autumn respectively.
 
-The calibration dataset, evaluation method, limitations and decision record belong in [CALIBRATION.md](CALIBRATION.md). The historical dataset is a reanalysis product and must not be described as a set of direct observations from the clock's exact location.
+The calibration dataset, evaluation method, limitations and decision record are documented in [CALIBRATION.md](CALIBRATION.md). The historical dataset is a gridded reanalysis product and must not be described as a set of direct observations from the clock's exact location.
 
 ## 7. Today and tomorrow use different history priorities
 
@@ -121,15 +123,15 @@ The two forecast panels use the same current pressure but different trend-window
 
 The two histories are evaluated independently. If neither window is available, the firmware retains the last valid forecast rather than generating a new result from missing trend data.
 
-This distinction matters after the overnight sleep period: a 6-hour history may not yet be available when the device first wakes.
+This distinction matters after the overnight sleep period: a 6-hour history may not yet be available when the device first wakes. The last pressure sample before sleep remains in RAM during power-down, and a new measurement is taken after waking.
 
 ## 8. INST confirmation
 
 The firmware also tracks an inversion between the confirmed 3-hour and 6-hour directions. An inversion is present when one window is rising and the other is falling.
 
-The `INST` confirmation counter advances only when both windows are valid and their confirmed directions oppose one another. It is reset if either window is unavailable or the inversion disappears. The counter is capped at three confirmations.
+The `INST` confirmation counter advances only when both windows are valid and their confirmed directions oppose one another. It is reset if either window is unavailable or the inversion disappears. The counter is capped at three confirmations. Under the normal 20-minute measurement interval, the first and third confirmations are typically about 40 minutes apart.
 
-This is a confirmation condition used by the descriptive forecast logic; it does not replace the three main forecast states.
+The counter is reset when the device enters overnight sleep; an `INST` confirmation sequence is not carried through the sleep period. This is a confirmation condition used by the descriptive forecast logic; it does not replace the three main forecast states.
 
 ## 9. Design principles
 
