@@ -12,6 +12,7 @@
  .power{fill:#fff5e5;stroke:#c58a27;stroke-width:2.5;rx:18}
  .line{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
  .sig{stroke:#3568a8}.i2c{stroke:#36865b}.alert{stroke:#7656a8}.sense{stroke:#c58a27}
+ .lcdrow{font-size:17px;font-weight:700}.pin{font-size:16px;fill:#526078}
  </style>
 </defs>
 <rect width="1600" height="1120" fill="#f7f9fc"/>
@@ -21,7 +22,7 @@
 <!-- Controller -->
 <rect x="570" y="245" width="460" height="600" class="mcu"/>
 <text x="800" y="290" text-anchor="middle" class="section">ATmega328P controller</text>
-<text x="800" y="320" text-anchor="middle" class="small">Arduino-compatible board</text>
+<text x="800" y="320" text-anchor="middle" class="small">Arduino Pro Mini · 3.3 V / 16 MHz</text>
 <image href="DEKAD_ATMEGA328P_CONTROLLER.jpg" x="835" y="350" width="165" height="112" preserveAspectRatio="xMidYMid meet"/>
 <line x1="600" y1="470" x2="1000" y2="470" stroke="#b7c8df" stroke-width="2"/>
 <text x="615" y="510" class="body">D2 · UP button</text>
@@ -44,15 +45,22 @@
 <text x="100" y="540" class="body">Drive signal → D5</text>
 <path d="M405 520 H520 V624 H570" class="line alert"/>
 
-<!-- LCD -->
-<rect x="65" y="630" width="340" height="230" class="card"/>
-<text x="235" y="672" text-anchor="middle" class="name">Nokia 5110 LCD</text>
-<text x="100" y="715" class="body">RESET → D8 · D/C → D9</text>
-<text x="100" y="750" class="body">CE → D10 · DIN → D11</text>
-<text x="100" y="785" class="body">CLK → D13</text>
-<text x="100" y="825" class="small">BL control → D6 · on for 10 s after a button</text>
-<path d="M405 735 H500 V738 H570" class="line sig"/>
-<path d="M405 825 H520 V662 H570" class="line sig"/>
+<!-- LCD: explicit, readable pin-by-pin wiring -->
+<rect x="65" y="610" width="440" height="285" class="card"/>
+<text x="285" y="650" text-anchor="middle" class="name">Nokia 5110 LCD · pin-by-pin</text>
+<text x="92" y="688" class="pin">LCD terminal</text>
+<text x="295" y="688" class="pin">Connection</text>
+<line x1="88" y1="698" x2="480" y2="698" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="92" y="728" class="lcdrow">RST</text><text x="295" y="728" class="lcdrow">D8</text>
+<text x="92" y="758" class="lcdrow">CE</text><text x="295" y="758" class="lcdrow">D10</text>
+<text x="92" y="788" class="lcdrow">DC</text><text x="295" y="788" class="lcdrow">D9</text>
+<text x="92" y="818" class="lcdrow">DIN (MOSI)</text><text x="295" y="818" class="lcdrow">D11</text>
+<text x="92" y="848" class="lcdrow">CLK (SCK)</text><text x="295" y="848" class="lcdrow">D13</text>
+<rect x="365" y="707" width="115" height="32" rx="8" fill="#fff5e5" stroke="#c58a27"/>
+<text x="422" y="729" text-anchor="middle" class="small">BL → D6</text>
+<text x="92" y="878" class="small">VCC → 3.3 V · GND → GND · BL acende 10 s após qualquer botão</text>
+<path d="M505 725 H535 V738 H570" class="line sig"/>
+<path d="M505 820 H545 V662 H570" class="line sig"/>
 
 <!-- Shared I2C bus trunk -->
 <path d="M1030 820 H1080 V420" class="line i2c"/>
