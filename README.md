@@ -1,6 +1,6 @@
-# DEKAD
+# DEKAD – Weather Forecast Alarm Clock
 
-**A standalone barometric weather-forecast clock and alarm clock, built into a repurposed IKEA clock enclosure.**
+**A standalone barometric weather-forecast alarm clock, built into a repurposed IKEA clock enclosure.**
 
 DEKAD is a custom-built, low-power weather-forecast clock and functional alarm clock. Its name comes from the IKEA clock enclosure reused for the project: the original case gives the instrument its identity, while the electronics and firmware have been redesigned around an **Arduino Pro Mini (ATmega328P, 16 MHz)**, a **Nokia 5110 monochrome display**, a **DS3231 real-time clock (RTC)** and a **BME280 barometric pressure and temperature sensor**. The alarm uses the real-time clock for wake-up timing and a passive buzzer for audible alerts.
 
