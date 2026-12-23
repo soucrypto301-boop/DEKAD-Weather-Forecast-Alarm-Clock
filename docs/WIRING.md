@@ -1,4 +1,4 @@
-# Wiring overview — DEKAD V36.8.5
+# DEKAD – Weather Forecast Alarm Clock | Wiring overview — V36.8.5
 
 ![DEKAD V36.8.5 component connection overview](../images/hardware/DEKAD_V36_8_5_wiring.svg)
 
