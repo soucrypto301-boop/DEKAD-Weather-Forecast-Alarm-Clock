@@ -1,4 +1,4 @@
-# Hardware
+# DEKAD – Weather Forecast Alarm Clock | Hardware
 
 This document describes the hardware evidenced by the DEKAD V36.8.5 firmware and the supplied build photographs. Where the exact module variant or power arrangement has not yet been verified, it is deliberately left unspecified.
 
