@@ -49,5 +49,5 @@ The LDR wiring is physically disconnected and is not functional. Do not interpre
 
 ## Electrical details not fully established by the diagram
 
-The image is not a verified complete power schematic. Do not infer from it alone the exact power routing, protection circuitry, regulator implementation or supply requirements of every module. Confirm these details on the assembled hardware before using the drawing for electrical modifications.
+The image is not a verified complete power schematic. The installed regulator is identified as HT7333-1 (3.3 V), but the drawing does not establish the complete power routing, protection circuitry or supply requirements of every module. Confirm these details on the assembled hardware before using the drawing for electrical modifications.
 
