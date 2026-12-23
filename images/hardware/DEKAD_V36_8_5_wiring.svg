@@ -1,30 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980">
 <defs><style>
-text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:34px;font-weight:bold}.sub{font-size:18px;fill:#46536a}.head{font-size:22px;font-weight:bold}.body{font-size:18px}.small{font-size:15px;fill:#46536a}.pin{font-size:17px;font-weight:bold}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.box{fill:#f4f7fb;stroke:#718096;stroke-width:2;rx:16}.chip{fill:#e9f1ff;stroke:#3166a5;stroke-width:3;rx:18}.sensor{fill:#eaf7ef;stroke:#32845b;stroke-width:3;rx:18}.warn{fill:#fff6e5;stroke:#c58a27;stroke-width:2;rx:14}
+text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:34px;font-weight:bold}.sub{font-size:18px;fill:#46536a}.head{font-size:22px;font-weight:bold}.body{font-size:18px}.small{font-size:15px;fill:#46536a}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.box{fill:#f4f7fb;stroke:#718096;stroke-width:2;rx:16}.chip{fill:#e9f1ff;stroke:#3166a5;stroke-width:3;rx:18}.sensor{fill:#eaf7ef;stroke:#32845b;stroke-width:3;rx:18}.warn{fill:#fff6e5;stroke:#c58a27;stroke-width:2;rx:14}
 </style></defs>
-<rect width="1400" height="980" fill="#ffffff"/>
+<rect width="1400" height="980" fill="#fff"/>
 <text x="60" y="65" class="title">DEKAD V36.8.5 — Wiring overview</text>
-<text x="60" y="98" class="sub">Firmware-defined signal connections. SDA (A4) and SCL (A5) form a shared I²C bus for both modules; not a complete power schematic.</text>
-<rect x="470" y="160" width="460" height="610" class="chip"/>
-<text x="700" y="205" text-anchor="middle" class="head">ATmega328P controller</text>
-<text x="700" y="235" text-anchor="middle" class="small">Arduino-compatible board — pin names refer to MCU digital/analogue pins</text>
+<text x="60" y="98" class="sub">Firmware-defined signals only · shared I²C bus · not a complete power schematic</text>
+
+<rect x="470" y="155" width="460" height="620" class="chip"/>
+<text x="700" y="200" text-anchor="middle" class="head">ATmega328P controller</text>
+<text x="700" y="230" text-anchor="middle" class="small">Arduino-compatible board</text>
 <g class="body">
-<text x="510" y="300">D2  — UP button</text><text x="510" y="342">D3  — DOWN button</text><text x="510" y="384">D4  — MENU button</text><text x="510" y="426">D5  — Buzzer</text><text x="510" y="468">D6  — LCD backlight</text><text x="510" y="510">D7  — DS3231 SQW/INT</text><text x="510" y="552">D8  — LCD RESET</text><text x="510" y="594">D9  — LCD D/C</text><text x="510" y="636">D10 — LCD CE</text><text x="510" y="678">D11 — LCD DIN</text><text x="510" y="720">D13 — LCD CLK</text>
-<text x="745" y="300">A1 — Battery sense</text><text x="745" y="342">A4 — I²C SDA</text><text x="745" y="384">A5 — I²C SCL</text>
+<text x="510" y="285">D2 — UP button</text><text x="510" y="325">D3 — DOWN button</text><text x="510" y="365">D4 — MENU button</text>
+<text x="510" y="405">D5 — Passive buzzer</text><text x="510" y="445">D6 — LCD backlight</text><text x="510" y="485">D7 — DS3231 SQW/INT</text>
+<text x="510" y="525">D8 — LCD RESET</text><text x="510" y="565">D9 — LCD D/C</text><text x="510" y="605">D10 — LCD CE</text><text x="510" y="645">D11 — LCD DIN</text><text x="510" y="685">D13 — LCD CLK</text>
+<text x="745" y="285">A1 — Battery sense</text><text x="745" y="325">A4 — I²C SDA</text><text x="745" y="365">A5 — I²C SCL</text>
 </g>
+
 <rect x="65" y="210" width="310" height="150" class="box"/><text x="220" y="250" text-anchor="middle" class="head">Three buttons</text><text x="95" y="290" class="body">UP → D2</text><text x="95" y="322" class="body">DOWN → D3</text><text x="95" y="354" class="body">MENU → D4</text>
-<rect x="65" y="430" width="310" height="105" class="box"/><text x="220" y="472" text-anchor="middle" class="head">Buzzer</text><text x="95" y="510" class="body">Signal → D5</text>
-<rect x="65" y="610" width="310" height="125" class="box"/><text x="220" y="652" text-anchor="middle" class="head">Nokia 5110 LCD</text><text x="95" y="690" class="body">RESET D8 · D/C D9 · CE D10</text><text x="95" y="720" class="body">DIN D11 · CLK D13 · BL D6 (10 s after any button)</text>
-<rect x="1030" y="210" width="310" height="145" class="sensor"/><text x="1185" y="250" text-anchor="middle" class="head">DS3231 RTC</text><text x="1060" y="292" class="body">SDA → A4 · SCL → A5</text><text x="1060" y="326" class="body">SQW/INT → D7</text>
-<rect x="1030" y="420" width="310" height="125" class="sensor"/><text x="1185" y="460" text-anchor="middle" class="head">BME280</text><text x="1060" y="500" class="body">SDA → A4 · SCL → A5</text><text x="1060" y="530" class="small">Address tried: 0x76, then 0x77</text>
-<rect x="1030" y="610" width="310" height="125" class="box"/><text x="1185" y="650" text-anchor="middle" class="head">Battery measurement</text><text x="1060" y="690" class="body">2 × 100 kΩ divider → A1 midpoint</text><text x="1060" y="720" class="small">Battery sense input · 1:2 divider</text>
-<path d="M375 285 H430 V300 H470" class="wire" stroke="#3166a5"/><path d="M375 480 H430 V426 H470" class="wire" stroke="#3166a5"/><path d="M375 670 H430 V552 H470" class="wire" stroke="#3166a5"/>
-<path d="M470 468 H440 V720 H375" class="wire" stroke="#3166a5"/>
-<path d="M930 342 H980 V292 H1030" class="wire" stroke="#32845b"/>
-<path d="M930 384 H970 V310 H1030" class="wire" stroke="#32845b"/><path d="M930 384 H995 V500 H1030" class="wire" stroke="#32845b"/>
-<path d="M930 342 H1015 V520 H1030" class="wire" stroke="#32845b"/><path d="M930 510 H985 V326 H1030" class="wire" stroke="#32845b"/><path d="M930 300 H985 V690 H1030" class="wire" stroke="#c58a27"/>
+<path d="M375 285 H430 V285 H470" class="wire" stroke="#3166a5"/>
+<rect x="65" y="410" width="310" height="105" class="box"/><text x="220" y="452" text-anchor="middle" class="head">Passive buzzer</text><text x="95" y="490" class="body">Signal → D5</text>
+<path d="M375 460 H430 V405 H470" class="wire" stroke="#7656a8"/>
+
+<rect x="65" y="565" width="310" height="165" class="box"/><text x="220" y="605" text-anchor="middle" class="head">Nokia 5110 LCD</text><text x="95" y="645" class="body">RESET D8 · D/C D9 · CE D10</text><text x="95" y="680" class="body">DIN D11 · CLK D13</text><text x="95" y="715" class="small">Backlight D6 · 10 s after any button</text>
+<path d="M375 645 H430 V525 H470" class="wire" stroke="#3166a5"/>
+<path d="M375 715 H445 V445 H470" class="wire" stroke="#3166a5"/>
+
+<!-- Shared I2C trunk and branches -->
+<path d="M930 325 H985 V520" class="wire" stroke="#32845b"/>
+<path d="M930 365 H1005 V520" class="wire" stroke="#32845b"/>
+<path d="M985 285 H1030" class="wire" stroke="#32845b"/>
+<path d="M1005 285 H1030" class="wire" stroke="#32845b"/>
+<path d="M985 500 H1030" class="wire" stroke="#32845b"/>
+<path d="M1005 520 H1030" class="wire" stroke="#32845b"/>
+
+<rect x="1030" y="210" width="310" height="145" class="sensor"/><text x="1185" y="250" text-anchor="middle" class="head">DS3231 RTC</text><text x="1060" y="292" class="body">SDA/SCL → shared A4/A5</text><text x="1060" y="326" class="body">SQW/INT → D7</text>
+<path d="M930 485 H970 V342 H1030" class="wire" stroke="#3166a5"/>
+
+<rect x="1030" y="435" width="310" height="125" class="sensor"/><text x="1185" y="475" text-anchor="middle" class="head">BME280</text><text x="1060" y="515" class="body">SDA/SCL → shared A4/A5</text><text x="1060" y="545" class="small">Address: 0x76, then 0x77</text>
+
+<rect x="1030" y="625" width="310" height="125" class="box"/><text x="1185" y="665" text-anchor="middle" class="head">Battery measurement</text><text x="1060" y="705" class="body">2 × 100 kΩ divider → A1</text><text x="1060" y="735" class="small">Midpoint connected to A1</text>
+<path d="M930 285 H965 V705 H1030" class="wire" stroke="#c58a27"/>
+
 <rect x="65" y="805" width="1275" height="125" class="warn"/>
-<text x="95" y="845" class="head">Important — verify before wiring</text>
-<text x="95" y="880" class="body">This drawing documents signal assignments only. It does not specify power rails, grounds, pull-ups, current limiting, battery charger, regulator, or LCD/BME/RTC supply voltage.</text>
-<text x="95" y="910" class="body">The LDR wiring is physically disconnected and is not functional. Confirm the battery divider and board variant against the assembled unit; do not use this as a power-distribution or safety schematic.</text>
+<text x="95" y="845" class="head">Important — signal diagram only</text>
+<text x="95" y="880" class="body">The installed regulator is HT7333-1 (3.3 V). This drawing does not specify power rails, grounds, protection, charging topology or module supply wiring.</text>
+<text x="95" y="910" class="body">The LDR wiring is physically disconnected and is not functional. Do not use this drawing as a complete power-distribution or safety schematic.</text>
 </svg>
