@@ -89,7 +89,7 @@ The battery photograph shows a printed nominal rating of **3.7 V / 1200 mAh**. T
 
 The assembled DEKAD currently provides **approximately 10 days of autonomy per full charge**, measured from a full charge until the battery is exhausted. This is an observed runtime for the present build and battery, not a guaranteed or independently standardised specification. Runtime can vary with the actual cell capacity and condition, component variation and usage. The 1200 mAh printed rating has not been independently capacity-tested.
 
-The power arrangement includes a voltage regulator. A photograph of the regulator used in the DEKAD build is available at [DEKAD_VOLTAGE_REGULATOR.jpg](../images/hardware/DEKAD_VOLTAGE_REGULATOR.jpg). The photograph documents the physical component; the complete charging topology, protection arrangement and detailed internal wiring are not established by that photograph alone. The connection infographic therefore remains illustrative for the power path rather than a verified circuit schematic.
+The installed voltage regulator has been identified as an **HT7333-1 (3.3 V)**. A photograph of the regulator used in the DEKAD build is available at [DEKAD_VOLTAGE_REGULATOR.jpg](../images/hardware/DEKAD_VOLTAGE_REGULATOR.jpg). The component identification is confirmed, but the complete charging topology, protection arrangement and detailed internal wiring are not established by the photograph alone. The connection infographic therefore remains illustrative for the power path rather than a verified circuit schematic.
 
 ## Battery-saving hardware changes
 
@@ -120,7 +120,7 @@ Documentation limits:
 
 - The battery, charging board and voltage regulator are documented using the available component photographs and project information.
 - The internal power wiring is not photographed because the enclosure is already closed. Any power illustration must be labelled as illustrative, not as a verified circuit schematic.
-- The exact regulator model and detailed power-path topology are left unspecified unless independently confirmed.
+- The regulator model is identified as HT7333-1 (3.3 V); the detailed power-path topology remains unspecified because the complete internal wiring has not been verified.
 - The firmware-defined signal pin assignments remain documented separately from the illustrative power arrangement.
 
 This guide records the current firmware-defined interface and the observed build. It does not replace a verified circuit schematic.
