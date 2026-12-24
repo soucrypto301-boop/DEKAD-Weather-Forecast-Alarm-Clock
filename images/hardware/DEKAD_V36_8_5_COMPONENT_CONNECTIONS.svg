@@ -33,7 +33,8 @@
 <text x="615" y="700" class="body">D7 · RTC SQW/INT</text>
 <text x="615" y="738" class="body">D8, D9, D10, D11, D13 · LCD</text>
 <text x="615" y="790" class="body">A1 · Battery voltage</text>
-<text x="615" y="820" class="body">A4/A5 · Shared I²C bus</text>
+<text x="615" y="810" class="body">A4 · SDA</text>
+<text x="615" y="835" class="body">A5 · SCL</text>
 
 <!-- Buttons and buzzer -->
 <rect x="65" y="245" width="340" height="165" class="card"/>
