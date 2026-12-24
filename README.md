@@ -158,6 +158,10 @@ This is the V36.8.5 reference source corresponding to the version installed and 
 
 DEKAD grew from the idea of adapting a traditional alarm clock into a compact weather instrument. The [Weather Forecast Arduino Clock by LenkaDesign](https://github.com/LenkaDesign/Weather-Forecast-Arduino-Clock) was an early conceptual inspiration. DEKAD has since developed into its own hardware and firmware implementation, with a substantially adapted pressure-trend and Zambretti forecasting approach. We are grateful to LenkaDesign for sharing the original project. See [Credits and acknowledgements](docs/CREDITS.md) for details.
 
+### Alarm operation during deep sleep
+
+DEKAD retains its alarm functionality during overnight deep sleep. The DS3231 RTC continues to keep time independently and provides the wake-up signal at the programmed alarm time. This allows the ATmega328P to remain in low-power sleep mode overnight while still waking up to activate the audible alarm. Deep sleep therefore reduces power consumption without disabling the alarm-clock function.
+
 ## Repository layout
 
 ```text
