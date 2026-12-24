@@ -4,7 +4,7 @@ This document describes the hardware evidenced by the DEKAD V36.8.5 firmware and
 
 ## Main architecture
 
-The current V36.8.5 build is based on an **ATmega328P** microcontroller. The controller is integrated into the case of a repurposed twin-bell alarm clock.
+The current V36.8.5 reference build is based on an **ATmega328P** microcontroller, configured and tested at **16 MHz**. The controller is integrated into the case of a repurposed twin-bell alarm clock. The prototype's supply arrangement is specific to this build; this documentation does not prescribe a universal supply voltage for firmware reuse on other boards or microcontrollers.
 
 The firmware identifies the following principal hardware:
 
@@ -44,6 +44,10 @@ The following assignments are taken directly from the V36.8.5 source code.
 | A4 / A5 | I²C SDA / SCL (ATmega328P hardware I²C) |
 
 The firmware attempts to initialise the BME280 at I²C address **0x76**, then **0x77** if the first address is not detected.
+
+### Clock and platform adaptation
+
+The reference prototype uses an ATmega328P at **16 MHz**. This clock setting was validated on the assembled device by comparing firmware timing against the DS3231 RTC. When adapting the firmware to another board or microcontroller, select a supported clock configuration for that target and review all timing-dependent code. The supply voltage is a property of the chosen board and circuit, not a universal firmware requirement.
 
 ## Sensors and timekeeping
 
@@ -102,7 +106,7 @@ The following physical or functional changes were made to reduce consumption:
 
 ## Connection infographic
 
-See the [DEKAD V36.8.5 illustrated wiring diagram](../images/hardware/DEKAD_V36_8_5_COMPONENT_CONNECTIONS.svg). It presents the component layout and firmware-defined signal connections; treat the battery/charger power path as illustrative, not as a verified circuit schematic.
+See the [DEKAD V36.8.5 visual wiring diagram](../images/hardware/DEKAD_V36_8_5_wiring.png) for the presentation overview and the [technical SVG wiring diagram](../images/hardware/DEKAD_V36_8_5_wiring.svg) for the signal-connection reference. The battery/charger power path is illustrative, not a verified circuit schematic.
 
 ## Build photographs
 
@@ -122,5 +126,6 @@ Documentation limits:
 - The internal power wiring is not photographed because the enclosure is already closed. Any power illustration must be labelled as illustrative, not as a verified circuit schematic.
 - The regulator model is identified as HT7333-1 (3.3 V); the detailed power-path topology remains unspecified because the complete internal wiring has not been verified.
 - The firmware-defined signal pin assignments remain documented separately from the illustrative power arrangement.
+- The reference firmware clock is 16 MHz on the tested ATmega328P build. Supply voltage and ADC reference are board/circuit dependent and must be checked when porting the firmware.
 
 This guide records the current firmware-defined interface and the observed build. It does not replace a verified circuit schematic.
