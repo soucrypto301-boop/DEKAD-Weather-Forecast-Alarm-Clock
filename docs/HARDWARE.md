@@ -95,6 +95,8 @@ The assembled DEKAD currently provides **approximately 10 days of autonomy per f
 
 The installed voltage regulator has been identified as an **HT7333-1 (3.3 V)**. A photograph of the regulator used in the DEKAD build is available at [DEKAD_VOLTAGE_REGULATOR.jpg](../images/hardware/DEKAD_VOLTAGE_REGULATOR.jpg). The component identification is confirmed, but the complete charging topology, protection arrangement and detailed internal wiring are not established by the photograph alone. The connection infographic therefore remains illustrative for the power path rather than a verified circuit schematic.
 
+For the battery divider, ADC conversion and calibration limits, see [Battery voltage measurement and calibration](BATTERY_CALIBRATION.md). The firmware's ADC conversion is hardware-specific and must not be assumed to transfer unchanged to another board.
+
 ## Battery-saving hardware changes
 
 The following physical or functional changes were made to reduce consumption:
