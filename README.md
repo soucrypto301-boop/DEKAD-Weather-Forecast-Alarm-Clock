@@ -129,15 +129,16 @@ When the alarm is enabled, the firmware also shifts the time display to the left
   <img src="images/display/DEKAD_ALARM_ENABLED.jpg" width="260" alt="DEKAD Nokia 5110 display with the alarm enabled">
 </p>
 
+### Alarm operation during deep sleep
+
+DEKAD retains its alarm functionality during overnight deep sleep. The DS3231 RTC continues to keep time independently and provides the wake-up signal at the programmed alarm time. This allows the ATmega328P to remain in low-power sleep mode overnight while still waking up to activate the audible alarm. Deep sleep therefore reduces power consumption without disabling the alarm-clock function.
+
+
 ### Automatic daylight saving time
 
 The firmware automatically adjusts the DS3231 clock for daylight saving time in mainland Portugal. It advances the clock by one hour on the last Sunday of March and moves it back by one hour on the last Sunday of October. The adjustment is applied from 02:00 RTC time on the relevant Sunday.
 
 The firmware records the year and month of the adjustment in EEPROM, preventing the same seasonal change from being applied more than once, including after a restart. The time-change check runs during normal operation and is also performed immediately after the device wakes from overnight deep sleep, before the alarm is checked. This keeps the alarm aligned with the corrected local time.
-
-### Alarm operation during deep sleep
-
-DEKAD retains its alarm functionality during overnight deep sleep. The DS3231 RTC continues to keep time independently and provides the wake-up signal at the programmed alarm time. This allows the ATmega328P to remain in low-power sleep mode overnight while still waking up to activate the audible alarm. Deep sleep therefore reduces power consumption without disabling the alarm-clock function.
 
 
 ## Finished build — Steampunk edition
