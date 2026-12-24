@@ -48,7 +48,8 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
 <line x1="685" y1="775" x2="1115" y2="775" stroke="#b8c9df" stroke-width="2"/>
 <text x="700" y="815" class="pin">Pinos analógicos / I²C</text>
 <text x="700" y="855" class="body">A1 — battery measurement</text>
-<text x="700" y="895" class="body">A4 — SDA · A5 — SCL</text>
+<text x="700" y="885" class="body">A4 — SDA (shared)</text>
+<text x="700" y="915" class="body">A5 — SCL (shared)</text>
 
 <!-- Explicit LCD mapping panel, no ambiguous crossing wires -->
 <path d="M535 285 H600 V590 H650" class="wire" stroke="#d14b4b"/>
@@ -76,9 +77,12 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
 <text x="1500" y="465" text-anchor="middle" class="head">BME280 sensor</text>
 <text x="1300" y="515" class="body">SDA → A4 (same SDA line)</text>
 <text x="1300" y="555" class="body">SCL → A5 (same SCL line)</text>
-<path d="M1150 895 H1200 V275 H1260" class="wire" stroke="#26865a"/>
-<path d="M1150 895 H1220 V535 H1260" class="wire" stroke="#26865a"/>
-<text x="1170" y="680" class="small" transform="rotate(-90 1170 680)">Shared I²C bus: A4/SDA and A5/SCL</text>
+<path d="M1150 885 H1190 V265 H1260" class="wire" stroke="#26865a"/>
+<path d="M1190 265 V525 H1260" class="wire" stroke="#26865a"/>
+<path d="M1150 915 H1210 V305 H1260" class="wire" stroke="#2383a5"/>
+<path d="M1210 305 V565 H1260" class="wire" stroke="#2383a5"/>
+<text x="1175" y="630" class="small" transform="rotate(-90 1175 630)">A4 SDA — shared by RTC and BME280</text>
+<text x="1235" y="630" class="small" transform="rotate(-90 1235 630)">A5 SCL — shared by RTC and BME280</text>
 <path d="M1150 550 H1210 V330 H1260" class="wire" stroke="#3568a8"/>
 
 <!-- Battery sensing -->
