@@ -74,6 +74,21 @@ The diagram below summarises the firmware-defined signal connections. The batter
 
 The editable technical reference diagram is also available as an [SVG file](images/hardware/DEKAD_V36_8_5_wiring.svg).
 
+### Hardware photographs
+
+The component photographs document the actual controller and RTC module used in the build. The Pro Mini image and both DS3231 views are WebP files (their extensions match their image format).
+
+<p align="center">
+  <img src="images/hardware/DEKAD_ATMEGA328P_CONTROLLER.webp" width="320" alt="Arduino Pro Mini controller board with ATmega328P">
+  <br><sub>Arduino Pro Mini — ATmega328P controller</sub>
+</p>
+
+<p align="center">
+  <img src="images/hardware/DEKAD_DS3231_RTC_MODULE.webp" width="280" alt="DS3231 real-time clock module, component side">
+  <img src="images/hardware/DEKAD_DS3231_RTC_BACK.webp" width="280" alt="DS3231 real-time clock module, battery side">
+  <br><sub>DS3231 RTC module — component side and CR2032 battery side</sub>
+</p>
+
 See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits. The completed battery measurement calibration for the assembled prototype is described in [Battery voltage measurement and calibration](docs/BATTERY_CALIBRATION.md).
 
 ## Display gallery
