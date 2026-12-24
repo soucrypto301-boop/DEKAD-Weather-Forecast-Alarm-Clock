@@ -41,3 +41,10 @@ Current reference firmware release, installed and tested on the DEKAD device.
 - Confirmed the independent 3-hour and 6-hour hysteresis memories initialise to steady after a reset.
 - Corrected README links and references to documentation already present in the repository.
 - Added this changelog. No firmware source or installed firmware was modified.
+
+
+### 2026-12-24
+- Added a dedicated battery-voltage measurement and calibration note for the assembled DEKAD prototype.
+- Recorded the full-charge battery calibration as completed and accepted for the reference build; no firmware constants or source code were changed.
+- Added reference build reproduction guidance and clarified which hardware settings must be reviewed when porting to another board.
+- Linked the battery calibration note from the README and hardware documentation. No firmware source or installed firmware was modified.
