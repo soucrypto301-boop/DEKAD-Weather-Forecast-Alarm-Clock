@@ -59,14 +59,28 @@
 <rect x="365" y="707" width="115" height="32" rx="8" fill="#fff5e5" stroke="#c58a27"/>
 <text x="422" y="729" text-anchor="middle" class="small">BL → D6</text>
 <text x="92" y="878" class="small">VCC → 3.3 V · GND → GND · BL acende 10 s após qualquer botão</text>
-<path d="M505 725 H535 V738 H570" class="line sig"/>
-<path d="M505 820 H545 V662 H570" class="line sig"/>
+<!-- LCD signal wiring: each LCD terminal has its own labelled route to the controller -->
+<path d="M505 728 H520 V500 H570" class="line sig"/>
+<path d="M505 758 H530 V535 H570" class="line sig"/>
+<path d="M505 788 H540 V570 H570" class="line sig"/>
+<path d="M505 818 H550 V605 H570" class="line sig"/>
+<path d="M505 848 H560 V640 H570" class="line sig"/>
+<path d="M480 723 H515 V662 H570" class="line sense"/>
+<text x="518" y="490" class="small">RST → D8</text>
+<text x="528" y="525" class="small">CE → D10</text>
+<text x="538" y="560" class="small">DC → D9</text>
+<text x="548" y="595" class="small">DIN → D11</text>
+<text x="558" y="630" class="small">CLK → D13</text>
+<text x="520" y="680" class="small">BL → D6</text>
 
-<!-- Shared I2C bus trunk -->
-<path d="M1030 820 H1080 V420" class="line i2c"/>
-<path d="M1080 300 H1160" class="line i2c"/>
-<path d="M1080 520 H1160" class="line i2c"/>
-<text x="1045" y="610" class="small" transform="rotate(-90 1045 610)">Shared SDA A4 / SCL A5 bus</text>
+<!-- Shared I2C: two distinct conductors, each branched to both modules -->
+<path d="M1030 820 H1060 V270 H1135 V285 H1160" class="line i2c"/>
+<path d="M1135 285 V505 H1160" class="line i2c"/>
+<path d="M1030 835 H1080 V315 H1150 V325 H1160" class="line i2c"/>
+<path d="M1150 325 V545 H1160" class="line i2c"/>
+<text x="1090" y="250" class="small">SDA · A4</text>
+<text x="1090" y="350" class="small">SCL · A5</text>
+<text x="1168" y="405" class="small">Both lines shared by RTC + BME280</text>
 
 <!-- RTC -->
 <rect x="1160" y="215" width="375" height="165" class="sensor"/>
