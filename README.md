@@ -70,7 +70,7 @@ The diagram below summarises the firmware-defined signal connections. The batter
 
 The editable technical reference diagram is also available as an [SVG file](images/hardware/DEKAD_V36_8_5_wiring.svg).
 
-See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits.
+See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits. The completed battery measurement calibration for the assembled prototype is described in [Battery voltage measurement and calibration](docs/BATTERY_CALIBRATION.md).
 
 ## Display gallery
 
@@ -144,7 +144,7 @@ DEKAD grew from the idea of adapting a traditional alarm clock into a compact we
 ```text
 DEKAD/
 ├── firmware/          # V36.8.5 reference firmware
-├── docs/              # Hardware, wiring, algorithm, calibration, credits and dependencies
+├── docs/              # Hardware, wiring, algorithm, battery calibration, credits and dependencies
 ├── images/
 │   ├── construction/  # Build and assembly photographs
 │   ├── hardware/      # Components, hardware details and wiring diagram
