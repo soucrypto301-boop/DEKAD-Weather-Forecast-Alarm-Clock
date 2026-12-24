@@ -78,13 +78,13 @@ See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WI
 
 ## Display gallery
 
-The four photographs below document the normal main screen and the three forecast presentations. They are displayed at a reduced width to keep the README compact.
+The main-screen photograph shows the DEKAD in its normal clock view: the current time, measured temperature, battery-level indicator and the weather icon for the current day. The three following photographs show the separate forecast page for sunny, rainy and cloudy conditions.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="images/display/DEKAD_MAIN_SCREEN_STATUS.jpg" width="260" alt="DEKAD main clock screen showing the time">
-      <br><sub>Main screen — time and status</sub>
+      <img src="images/display/DEKAD_MAIN_SCREEN_STATUS.jpg" width="340" alt="DEKAD main screen showing the current time, temperature, battery level and current-day weather icon">
+      <br><sub>Main screen — current time, temperature, battery level and today's weather</sub>
     </td>
     <td align="center" width="50%">
       <img src="images/display/DEKAD_SUN_FORECAST.jpg" width="260" alt="DEKAD sunny forecast display">
