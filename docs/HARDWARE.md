@@ -23,6 +23,21 @@ The indicator LEDs on both the Arduino-compatible controller board and the DS323
 
 The DS3231 and BME280 communicate over the I²C bus. The LCD uses a separate, software-configured serial interface.
 
+## Component photographs
+
+The following photographs show the actual controller and DS3231 RTC module used in the documented build. The RTC is shown from both sides; the rear view includes the CR2032 battery. The files are stored as WebP and use the `.webp` extension.
+
+<figure>
+  <img src="../images/hardware/DEKAD_ATMEGA328P_CONTROLLER.webp" alt="Arduino Pro Mini controller board with ATmega328P" width="48%">
+  <figcaption>Arduino Pro Mini — ATmega328P controller.</figcaption>
+</figure>
+
+<figure>
+  <img src="../images/hardware/DEKAD_DS3231_RTC_MODULE.webp" alt="DS3231 real-time clock module, component side" width="48%">
+  <img src="../images/hardware/DEKAD_DS3231_RTC_BACK.webp" alt="DS3231 real-time clock module, CR2032 battery side" width="48%">
+  <figcaption>DS3231 RTC module — component side and CR2032 battery side.</figcaption>
+</figure>
+
 ## Controller pin assignment
 
 The following assignments are taken directly from the V36.8.5 source code.
