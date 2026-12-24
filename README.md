@@ -6,6 +6,10 @@ DEKAD is a custom-built, low-power weather-forecast clock and functional alarm c
 
 The current documented firmware release is **V36.8.5**.
 
+<p align="center">
+  <img src="images/presentation/DEKAD_PRODUCT_TRANSPARENT.png" width="420" alt="DEKAD finished product, transparent-background presentation image">
+</p>
+
 > **Hardware note:** The current V36.8.5 firmware targets an ATmega328P-based Arduino platform. This repository was previously named `SmartClock-ESP32-C3-DEKAD-Edition`; that name referred to an earlier development direction and does not describe the controller used by the current firmware.
 
 ## Project at a glance
