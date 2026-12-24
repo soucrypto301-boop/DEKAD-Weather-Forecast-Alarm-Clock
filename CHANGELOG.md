@@ -48,3 +48,8 @@ Current reference firmware release, installed and tested on the DEKAD device.
 - Recorded the full-charge battery calibration as completed and accepted for the reference build; no firmware constants or source code were changed.
 - Added reference build reproduction guidance and clarified which hardware settings must be reviewed when porting to another board.
 - Linked the battery calibration note from the README and hardware documentation. No firmware source or installed firmware was modified.
+
+
+### 2026-12-24
+- Added the original ERA5 hourly single-levels CSV (2015–2025) under `data/era5/` to accompany the historical seasonal-threshold calibration study.
+- Linked the dataset from `docs/CALIBRATION.md` and updated the README repository layout. No firmware source or installed firmware was modified.
