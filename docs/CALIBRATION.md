@@ -25,7 +25,7 @@ Variables used:
 - Total cloud cover (`tcc`, fraction from 0 to 1)
 - Total precipitation (`tp`, metres)
 
-The file contains 96,432 hourly records and no missing values in these fields. The ERA5 series used for the analysis represents a grid point near **Lisbon, Portugal**, at **38.75° N, 9.00° W**. These are gridded reanalysis values, not measurements from the DEKAD sensor or direct observations from a weather station at the clock's exact location.
+The source file is [`data/era5/reanalysis-era5-single-levels-timeseries-sfc7hnce9mh.csv`](../data/era5/reanalysis-era5-single-levels-timeseries-sfc7hnce9mh.csv) in this repository. It contains 96,432 hourly records and no missing values in these fields. The original CSV is included so the historical dataset used by this study is available alongside the methodology. The ERA5 series used for the analysis represents a grid point near **Lisbon, Portugal**, at **38.75° N, 9.00° W**. These are gridded reanalysis values, not measurements from the DEKAD sensor or direct observations from a weather station at the clock's exact location.
 
 ## How the comparison was made
 
