@@ -28,6 +28,23 @@ The supplied verbose Arduino IDE build log identifies this successful compilatio
 
 The IDE/CLI information dialog and AVR package archive supplement the build log; they are separate evidence for the development environment. This records the supplied environment and successful compilation. It does not prove that the same versions were used for an earlier historical upload to the device.
 
+## Reproducing the reference build
+
+The reference build recorded above targets an **Arduino Pro or Pro Mini with ATmega328P at 16 MHz**. The supply voltage is not specified here as a universal firmware requirement: it depends on the selected board and circuit. When porting the sketch, review the clock selection, ADC reference, input limits and battery-divider calibration.
+
+To reproduce the reference build in Arduino IDE:
+
+1. Install Arduino IDE **2.3.10**.
+2. In Boards Manager, install **Arduino AVR Boards 1.8.8**.
+3. Select **Arduino Pro or Pro Mini** as the board.
+4. Select the **ATmega328P, 16 MHz** processor option only if this matches the exact target board's documented configuration. For a different board or voltage/clock variant, select its supported configuration instead; do not copy this selection blindly.
+5. Install the library versions listed in the dependency table: Adafruit PCD8544 2.0.3, Adafruit GFX 1.12.6, Adafruit BusIO 1.17.4 and RTClib 2.1.4.
+6. Open and compile the committed V36.8.5 sketch. Compare the resulting Flash and SRAM report with the recorded reference values above.
+
+The documented reference result was **28,390 bytes Flash (92% of 30,720)** and **1,284 bytes SRAM (62% of 2,048)**. These are historical results from the supplied verbose build log, not a fresh build performed as part of this documentation update.
+
+The original verbose build log and AVR package archive are not currently committed in this repository. Therefore the table above is an evidence-based record, but a third party cannot independently verify every toolchain detail from repository contents alone. Preserve the original log and package/version evidence with a future release artefact if available.
+
 ## Direct and transitive dependencies
 
 | Component | Role in DEKAD | Version evidence | Licence identified | Notes |
@@ -68,3 +85,4 @@ Before publishing a reproducible firmware release:
 1. Preserve the verbose build log or a machine-readable build manifest alongside the release.
 2. Preserve the relevant upstream licence and copyright notices in a third-party notices file if distributing source or binaries.
 3. Recheck this inventory whenever a library, platform package or toolchain version changes.
+4. Review [battery voltage measurement and calibration](BATTERY_CALIBRATION.md) for the board-specific ADC reference and divider assumptions before adapting the firmware.
