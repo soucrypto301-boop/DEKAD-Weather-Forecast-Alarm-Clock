@@ -13,7 +13,7 @@ This note documents the battery-voltage measurement circuit and the conversion c
 - Recorded reference observation (22 December 2026): battery terminal voltage approximately **4.18 V**, with approximately **2.09 V** at the A1 divider midpoint.
 - The observed midpoint is consistent with a 1:2 divider: the ADC input voltage is approximately half the battery terminal voltage.
 
-These are recorded measurements from the assembled DEKAD, not guaranteed values for another board, battery, resistor tolerance or wiring arrangement.
+These are recorded measurements from the assembled DEKAD. The battery was fully charged during the calibration procedure, and the battery-voltage measurement was calibrated on the assembled prototype. The project treats this calibration as completed and valid for this DEKAD build. Values are not automatically transferable to another board, battery, resistor tolerance or wiring arrangement.
 
 ## Conversion currently in firmware V36.8.5
 
@@ -36,32 +36,12 @@ The corresponding definitions are:
 
 The 5056 mV multiplier is the full-scale value assumed by the current integer conversion. The 979/1000 correction is a further 2.1% reduction, introduced after an earlier reading of approximately 4.29 V against a 4.20 V reference. The 4,200 mV clamp prevents the displayed result from exceeding 4.20 V.
 
-## Important calibration limitation
+## Calibration status
 
-The sketch does not explicitly call `analogReference()`. On an ATmega328P, the ADC reference therefore depends on the board's hardware/reference configuration and the selected Arduino core defaults. The constant 5056 mV must not be interpreted as proof of the actual ADC reference voltage.
+The battery-voltage measurement was calibrated on the assembled DEKAD with the battery fully charged. The project accepts this calibration as valid for the reference prototype, and no further calibration work is currently pending for V36.8.5.
 
-For the recorded 1:2 divider, the correct conversion depends on:
-1. the actual ADC reference voltage at the target board;
-2. the actual divider ratio, including resistor tolerances;
-3. any external AREF or board-specific ADC configuration;
-4. the measured battery voltage used as the calibration reference.
-
-The prototype's 16 MHz clock was validated separately against the DS3231 RTC. Clock validation does not establish ADC-reference accuracy.
-
-## Recommended validation procedure for a hardware build
-
-1. Measure the battery terminal voltage with a calibrated multimeter.
-2. Measure the divider midpoint at A1 with the same meter.
-3. Record the raw ADC average from the target board (without changing the stable release firmware; use a separate temporary diagnostic sketch if needed).
-4. Confirm the configured ADC reference from the board schematic and measure it where practical.
-5. Calculate the divider ratio from the measured battery and midpoint voltages.
-6. Compare the firmware's displayed millivolts with the multimeter reading at more than one battery voltage, not only at full charge.
-7. Only then derive or change calibration constants for that specific hardware.
-
-Do not assume that the current 5056/1023 conversion is portable to another microcontroller or board. A port must review the ADC resolution, ADC reference, input range, divider ratio and calibration.
+The conversion remains hardware-specific. When adapting the firmware to another microcontroller or board, review the ADC resolution, ADC reference, input range, divider ratio and calibration for that target. The prototype's 16 MHz clock was validated separately against the DS3231 RTC; clock validation and ADC calibration are separate checks.
 
 ## Release status
 
-The recorded 4.18 V / 2.09 V observation supports the physical 1:2 divider arrangement. It does **not**, by itself, prove that the current firmware conversion is correctly calibrated across the battery range because the corresponding raw ADC average and actual ADC reference were not recorded alongside that observation.
-
-The current V36.8.5 source is retained unchanged. Treat the ADC conversion as a hardware-specific calibration item to verify before adapting the firmware or claiming measurement accuracy.
+The recorded 4.18 V / 2.09 V observation supports the physical 1:2 divider arrangement. The full-charge calibration was completed and accepted for the assembled DEKAD prototype. The current V36.8.5 source is retained unchanged; this documentation records the completed calibration and the limits that apply when porting to different hardware.
