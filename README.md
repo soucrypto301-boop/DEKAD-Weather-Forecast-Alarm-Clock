@@ -65,7 +65,7 @@ The assembled DEKAD unit currently achieves **approximately 10 days of operation
 The diagram below summarises the firmware-defined signal connections. The battery/charger area is illustrative only: it is not a verified power schematic. The LDR wiring has been physically disconnected and is not functional. The LCD backlight turns on for 10 seconds whenever any of the three buttons is pressed. The indicator LEDs on the controller and RTC boards were removed to reduce battery consumption.
 
 <p align="center">
-  <img src="images/hardware/DEKAD_V36_8_5_COMPONENT_CONNECTIONS.svg" width="640" alt="DEKAD V36.8.5 component connection diagram">
+  <img src="images/hardware/DEKAD_V36_8_5_wiring.svg" width="640" alt="DEKAD V36.8.5 component connection diagram">
 </p>
 
 See the [Hardware documentation](docs/HARDWARE.md) and [wiring overview](docs/WIRING.md) for the pin assignments and documentation limits.
