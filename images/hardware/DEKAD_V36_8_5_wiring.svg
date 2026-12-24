@@ -51,27 +51,27 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
 <text x="700" y="885" class="body">A4 — SDA (shared)</text>
 <text x="700" y="915" class="body">A5 — SCL (shared)</text>
 
-<!-- Explicit LCD mapping panel, no ambiguous crossing wires -->
-<path d="M535 285 H600 V590 H650" class="wire" stroke="#d14b4b"/>
-<path d="M535 325 H585 V670 H650" class="wire" stroke="#e28a2b"/>
-<path d="M535 365 H570 V630 H650" class="wire" stroke="#8a63b5"/>
-<path d="M535 405 H555 V710 H650" class="wire" stroke="#278c78"/>
-<path d="M535 445 H540 V750 H650" class="wire" stroke="#3976c5"/>
-<path d="M535 485 H615 V510 H650" class="wire" stroke="#c24b9b"/>
+<!-- Pin assignments are listed explicitly; no crossing wires are drawn between tables. -->
 
-<!-- Buttons and buzzer -->
+
+
+
+
+
+
+<!-- Buttons and buzzer: explicit pin mapping, no ambiguous crossing wires -->
 <rect x="55" y="625" width="480" height="180" class="box"/>
 <text x="295" y="670" text-anchor="middle" class="head">Three buttons</text>
 <text x="95" y="710" class="body">UP → D2</text>
 <text x="95" y="750" class="body">DOWN → D3</text>
 <text x="95" y="790" class="body">MENU → D4</text>
-<path d="M535 710 H585 V350 H650" class="wire" stroke="#d14b4b"/>
-<path d="M535 750 H605 V390 H650" class="wire" stroke="#e28a2b"/>
-<path d="M535 790 H625 V430 H650" class="wire" stroke="#8a63b5"/>
+
+
+
 <rect x="55" y="850" width="480" height="100" class="box"/>
 <text x="295" y="890" text-anchor="middle" class="head">Passive piezo buzzer</text>
 <text x="295" y="925" text-anchor="middle" class="body">Signal → D5</text>
-<path d="M535 900 H635 V470 H650" class="wire" stroke="#7656a8"/>
+
 
 <!-- RTC and BME modules -->
 <rect x="1260" y="155" width="480" height="210" class="mod"/>
