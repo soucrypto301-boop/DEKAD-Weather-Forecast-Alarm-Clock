@@ -152,9 +152,11 @@ DEKAD/
 ├── images/
 │   ├── construction/  # Build and assembly photographs
 │   ├── hardware/      # Components, hardware details and wiring diagram
-│   └── display/       # Main screen, forecast and alarm photographs
+│   ├── display/       # Main screen, forecast and alarm photographs
+│   └── presentation/  # Product presentation image
 └── data/
-    └── era5/          # Supporting climate data, where redistribution is appropriate
+    └── era5/
+        └── reanalysis-era5-single-levels-timeseries-sfc7hnce9mh.csv  # ERA5 hourly dataset (2015–2025)
 ```
 
 ## Current release status
