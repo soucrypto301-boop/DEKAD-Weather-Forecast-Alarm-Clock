@@ -59,7 +59,7 @@
 <text x="92" y="848" class="lcdrow">CLK (SCK)</text><text x="295" y="848" class="lcdrow">D13</text>
 <rect x="365" y="707" width="115" height="32" rx="8" fill="#fff5e5" stroke="#c58a27"/>
 <text x="422" y="729" text-anchor="middle" class="small">BL → D6</text>
-<text x="92" y="878" class="small">VCC → 3.3 V · GND → GND · BL acende 10 s após qualquer botão</text>
+<text x="92" y="878" class="small">VCC → 3.3 V · GND → common GND · BL acende 10 s após qualquer botão</text>
 <!-- LCD signal wiring: each LCD terminal has its own labelled route to the controller -->
 <path d="M505 728 H520 V500 H570" class="line sig"/>
 <path d="M505 758 H530 V535 H570" class="line sig"/>
@@ -88,15 +88,17 @@
 <text x="1347" y="255" text-anchor="middle" class="name">DS3231 RTC</text>
 <image href="DEKAD_DS3231_RTC_MODULE.jpg" x="1180" y="270" width="92" height="88" preserveAspectRatio="xMidYMid meet"/>
 <text x="1280" y="300" class="body">SDA/SCL · shared I²C</text>
-<text x="1280" y="340" class="body">SQW/INT → D7</text>
+<text x="1280" y="330" class="body">SQW/INT → D7</text>
+<text x="1280" y="358" class="small">VCC and GND → module supply/common GND</text>
 <path d="M1030 700 H1125 V355 H1160" class="line sig"/>
 
 <!-- BME -->
 <rect x="1160" y="440" width="375" height="155" class="sensor"/>
 <text x="1347" y="480" text-anchor="middle" class="name">BME280 sensor</text>
 <image href="DEKAD_BME280_SENSOR.jpg" x="1180" y="495" width="92" height="78" preserveAspectRatio="xMidYMid meet"/>
-<text x="1280" y="525" class="body">SDA/SCL · shared I²C</text>
-<text x="1280" y="560" class="small">Address tried: 0x76, then 0x77</text>
+<text x="1280" y="520" class="body">SDA/SCL · shared I²C</text>
+<text x="1280" y="548" class="small">Address: 0x76, then 0x77</text>
+<text x="1280" y="575" class="small">VCC and GND → module supply/common GND</text>
 
 <!-- Battery / regulator -->
 <rect x="1160" y="650" width="375" height="205" class="power"/>
@@ -105,13 +107,14 @@
 <text x="1280" y="730" class="body">Battery 103040 · 3.7 V</text>
 <text x="1280" y="765" class="body">HW-167 charger board</text>
 <text x="1280" y="800" class="body">HT7333-1 · 3.3 V regulator</text>
-<text x="1280" y="830" class="small">2 × 100 kΩ divider midpoint → A1</text>
+<text x="1280" y="830" class="small">Divider midpoint → A1 · lower end → common GND</text>
 <path d="M1030 790 H1100 V830 H1160" class="line sense"/>
 
 <!-- Notes -->
 <rect x="65" y="915" width="1470" height="155" class="power"/>
 <text x="95" y="955" class="section">Illustrative power section — not a verified schematic</text>
-<text x="95" y="995" class="body">The HT7333-1 is the identified 3.3 V regulator. Battery/charger routing, protection and module supply connections are not fully documented here.</text>
-<text x="95" y="1035" class="body">The LDR wiring is physically disconnected and is not functional. Controller and RTC indicator LEDs were removed to save power.</text>
+<text x="95" y="990" class="body">Common GND reference is shared by the controller and signal modules. The exact battery/charger/regulator power routing is not fully documented here.</text>
+<text x="95" y="1020" class="body">Do not interpret this illustration as a complete power-distribution schematic; module VCC routing must be checked against the physical build.</text>
+<text x="95" y="1050" class="body">The LDR wiring is physically disconnected and is not functional. Controller and RTC indicator LEDs were removed to save power.</text>
 <text x="64" y="1100" class="small">Blue: digital signals · Green: shared I²C bus · Purple: buzzer signal · Amber: battery-voltage measurement</text>
 </svg>
