@@ -21,6 +21,7 @@ The current documented firmware release is **V36.8.5**.
 - Seasonal thresholds for the steady-pressure classification.
 - BME280 pressure and temperature sensing, with sea-level pressure compensation.
 - DS3231 real-time clock with alarm/wake functionality.
+- Automatic daylight saving time adjustment for mainland Portugal (summer/winter time).
 - Configurable wake-up alarm with audible alert from the passive buzzer.
 - Nokia 5110 monochrome LCD with dedicated weather icons.
 - EEPROM-backed settings and low-power operation, including overnight sleep.
@@ -127,6 +128,12 @@ When the alarm is enabled, the firmware also shifts the time display to the left
 <p align="center">
   <img src="images/display/DEKAD_ALARM_ENABLED.jpg" width="260" alt="DEKAD Nokia 5110 display with the alarm enabled">
 </p>
+
+### Automatic daylight saving time
+
+The firmware automatically adjusts the DS3231 clock for daylight saving time in mainland Portugal. It advances the clock by one hour on the last Sunday of March and moves it back by one hour on the last Sunday of October. The adjustment is applied from 02:00 RTC time on the relevant Sunday.
+
+The firmware records the year and month of the adjustment in EEPROM, preventing the same seasonal change from being applied more than once, including after a restart. The time-change check runs during normal operation and is also performed immediately after the device wakes from overnight deep sleep, before the alarm is checked. This keeps the alarm aligned with the corrected local time.
 
 ### Alarm operation during deep sleep
 
