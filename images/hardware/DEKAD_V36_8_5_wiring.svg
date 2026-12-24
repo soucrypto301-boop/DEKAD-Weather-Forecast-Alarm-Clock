@@ -63,9 +63,13 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
 <rect x="55" y="625" width="480" height="180" class="box"/>
 <text x="295" y="670" text-anchor="middle" class="head">Three buttons</text>
 <text x="95" y="715" class="body">UP → D2</text><text x="95" y="755" class="body">DOWN → D3</text><text x="315" y="715" class="body">MENU → D4</text>
+<path d="M535 715 H590 V350 H650" class="wire" stroke="#d14b4b"/>
+<path d="M535 755 H605 V390 H650" class="wire" stroke="#e28a2b"/>
+<path d="M535 715 H620 V430 H650" class="wire" stroke="#8a63b5"/>
 <rect x="55" y="850" width="480" height="100" class="box"/>
 <text x="295" y="890" text-anchor="middle" class="head">Passive piezo buzzer</text>
 <text x="295" y="925" text-anchor="middle" class="body">Signal → D5</text>
+<path d="M535 900 H635 V470 H650" class="wire" stroke="#7656a8"/>
 
 <!-- RTC and BME modules -->
 <rect x="1260" y="155" width="480" height="210" class="mod"/>
@@ -83,7 +87,8 @@ text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
 <path d="M1210 305 V565 H1260" class="wire" stroke="#2383a5"/>
 <text x="1175" y="630" class="small" transform="rotate(-90 1175 630)">A4 SDA — shared by RTC and BME280</text>
 <text x="1235" y="630" class="small" transform="rotate(-90 1235 630)">A5 SCL — shared by RTC and BME280</text>
-<path d="M1150 550 H1210 V330 H1260" class="wire" stroke="#3568a8"/>
+<!-- Dedicated RTC SQW/INT signal, routed clear of both I2C conductors -->
+<path d="M1150 550 H1240 V330 H1260" class="wire" stroke="#3568a8"/>
 
 <!-- Battery sensing -->
 <rect x="1260" y="650" width="480" height="300" class="warn"/>
